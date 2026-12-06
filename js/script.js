@@ -1265,7 +1265,7 @@ if (formCadastro) {
                     },
 
                     emailRedirectTo:
-                        "https://kailane-art.github.io/matematica-avante/index.html"
+                        "https://mathodos.github.io/matematica-avante/index.html"
 
                 }
 
@@ -1532,7 +1532,7 @@ if (botaoRecuperarSenha) {
                 .resetPasswordForEmail(email, {
 
                     redirectTo:
-                        "https://kailane-art.github.io/matematica-avante/redefinir-senha.html"
+                        "https://mathodos.github.io/matematica-avante/redefinir-senha.html"
 
                 });
 
