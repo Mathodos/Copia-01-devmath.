@@ -2,7 +2,7 @@
 
 ## Estado em 2026-12-06
 
-O projeto Supabase `yeinyqmpofdlpskvqqlz` informa **126 migrations aplicadas**, da primeira versão `20261121185527` até `20261206174151` (`revoke_public_execute_on_verified_study_day_helpers`).
+O projeto Supabase `yeinyqmpofdlpskvqqlz` informa **128 migrations aplicadas**, da primeira versão `20261121185527` até `20261206174329` (`revoke_default_public_execute_for_postgres_functions`).
 
 > **Importante:** este arquivo é um inventário do histórico retornado pelo Supabase, não contém os SQLs originais e não é um conjunto de migrations executáveis. Os arquivos SQL históricos não estavam presentes no repositório quando este inventário foi criado. Não recrie migrations antigas apenas a partir dos nomes, nem execute novamente DDL histórico sobre produção.
 
@@ -134,6 +134,8 @@ O projeto Supabase `yeinyqmpofdlpskvqqlz` informa **126 migrations aplicadas**, 
 - `20261205235532` `20261205230000_add_celestial_profile_frame`
 - `20261206001857` `add_mythic_blood_profile_frame`
 - `20261206174151` `revoke_public_execute_on_verified_study_day_helpers`
+- `20261206174257` `revoke_default_public_execute_in_private_schema`
+- `20261206174329` `revoke_default_public_execute_for_postgres_functions`
 
 ## Procedimento obrigatório para novas alterações
 
