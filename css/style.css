@@ -3861,57 +3861,9 @@ body.pagina-perfil-publico .avatar-area #fotoPerfilPublico:not([hidden]) {
 }
 
 
-/* PERFIL PÚBLICO — NÍVEL, SELO E FAVORITOS */
+/* PERFIL PÚBLICO — NÍVEL E SELO */
 body.pagina-perfil-publico .card-perfil.identidade {
     position: relative;
-}
-
-/* O display:flex do botão não pode sobrescrever o atributo hidden. */
-.botao-favorito-perfil[hidden] {
-    display: none !important;
-}
-
-.botao-favorito-perfil {
-    position: absolute;
-    top: 16px;
-    right: 16px;
-    width: 42px;
-    height: 42px;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    border: 1px solid #dbe4f0;
-    border-radius: 50%;
-    background: #f8fafc;
-    color: #64748b;
-    cursor: pointer;
-    transition: transform 0.2s, background 0.2s, color 0.2s;
-}
-
-.botao-favorito-perfil:hover {
-    transform: scale(1.08);
-    background: #eef3ff;
-    color: #1e3a8a;
-}
-
-.botao-favorito-perfil svg {
-    width: 22px;
-    height: 22px;
-}
-
-.botao-favorito-perfil.favoritado {
-    color: #d97706;
-    background: #fff7df;
-    border-color: #f5d58a;
-}
-
-.botao-favorito-perfil.favoritado svg {
-    fill: currentColor;
-}
-
-.botao-favorito-perfil:disabled {
-    cursor: wait;
-    opacity: 0.65;
 }
 
 .nivel-perfil-publico {
@@ -9286,7 +9238,7 @@ body.modo-escuro.pagina-perfil-publico {
 }
 
 
-/* Botões de navegação e favorito acompanham a cor escolhida no perfil. */
+/* Botão de navegação acompanha a cor escolhida no perfil. */
 body.pagina-perfil header #voltarPagina,
 body.pagina-perfil-publico header #voltarPagina {
     background: var(--perfil-accent-strong);
@@ -9298,27 +9250,6 @@ body.pagina-perfil-publico header #voltarPagina:hover {
     background: var(--perfil-accent-hover);
 }
 
-body.pagina-perfil-publico .botao-favorito-perfil:not(.favoritado) {
-    background: var(--perfil-accent-strong);
-    border-color: var(--perfil-accent);
-    color: #fff;
-}
-
-body.pagina-perfil-publico .botao-favorito-perfil:not(.favoritado):hover {
-    background: var(--perfil-accent-hover);
-    color: #fff;
-}
-
-body.modo-escuro.pagina-perfil-publico .botao-favorito-perfil:not(.favoritado) {
-    background: var(--perfil-accent);
-    border-color: var(--perfil-accent);
-    color: #fff;
-}
-
-body.modo-escuro.pagina-perfil-publico .botao-favorito-perfil:not(.favoritado):hover {
-    background: var(--perfil-accent-hover);
-    color: #fff;
-}
 
 
 /* Banner do perfil: camada visual dentro do card único. */
@@ -9349,26 +9280,18 @@ body.pagina-perfil-publico .perfil-banner-area[hidden] {
 }
 
 body.pagina-perfil .card-perfil.identidade > :not(.perfil-banner-area),
-body.pagina-perfil-publico .card-perfil.identidade > :not(.perfil-banner-area):not(.botao-favorito-perfil):not(.botao-informacao-admin-perfil) {
+body.pagina-perfil-publico .card-perfil.identidade > :not(.perfil-banner-area):not(.botao-compartilhar-perfil):not(.botao-informacao-admin-perfil) {
     position: relative;
     z-index: 1;
 }
 
-body.pagina-perfil-publico .card-perfil.identidade > #botaoFavoritoPerfil,
 body.pagina-perfil-publico .card-perfil.identidade > #botaoInformacaoAdminPerfil {
     position: absolute !important;
+    top: 66px !important;
     right: 16px !important;
     left: auto !important;
     margin: 0 !important;
     z-index: 5 !important;
-}
-
-body.pagina-perfil-publico .card-perfil.identidade > #botaoFavoritoPerfil {
-    top: 16px !important;
-}
-
-body.pagina-perfil-publico .card-perfil.identidade > #botaoInformacaoAdminPerfil {
-    top: 66px !important;
 }
 
 body.pagina-perfil-publico .perfil-banner-area {
@@ -9382,7 +9305,6 @@ body.pagina-perfil-publico .avatar-area {
     border-width: 2px;
 }
 
-body.pagina-perfil-publico .botao-favorito-perfil,
 body.pagina-perfil-publico .botao-informacao-admin-perfil {
     z-index: 3;
 }
