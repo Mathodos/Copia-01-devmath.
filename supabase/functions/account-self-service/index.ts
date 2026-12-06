@@ -3,7 +3,7 @@ import nodemailer from "npm:nodemailer@10.6.1";
 
 const SUPABASE_URL = Deno.env.get("SUPABASE_URL")!;
 const SERVICE_ROLE_KEY = Deno.env.get("SUPABASE_SERVICE_ROLE_KEY")!;
-const SITE_URL = "https://kailane-art.github.io/matematica-avante/index.html";
+const SITE_URL = "https://mathodos.github.io/matematica-avante/index.html";
 const SENDER = Deno.env.get("SMTP_USER") || "";
 
 const admin = createClient(SUPABASE_URL, SERVICE_ROLE_KEY, {
