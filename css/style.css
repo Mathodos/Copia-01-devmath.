@@ -10202,3 +10202,133 @@ body.pagina-perfil-publico .conteudo-painel-compartilhar-perfil.com-imagem-share
     -webkit-backdrop-filter: blur(2px);
     backdrop-filter: blur(2px);
 }
+
+
+/* Editor de recorte quadrado do avatar. */
+.modal-recorte-avatar[hidden] { display: none !important; }
+.modal-recorte-avatar {
+    position: fixed;
+    inset: 0;
+    z-index: 11000;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 18px;
+    background: rgba(7, 15, 30, .88);
+}
+.conteudo-modal-recorte-avatar {
+    width: min(100%, 480px);
+    max-height: 94dvh;
+    overflow-y: auto;
+    padding: 18px;
+    border: 1px solid rgba(148, 163, 184, .35);
+    border-radius: 18px;
+    background: #fff;
+    color: #172033;
+    box-shadow: 0 24px 70px rgba(0,0,0,.35);
+}
+.cabecalho-recorte-avatar {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin-bottom: 14px;
+}
+.cabecalho-recorte-avatar h2 {
+    flex: 1;
+    margin: 0;
+    text-align: center;
+    font-size: 18px;
+}
+.cabecalho-recorte-avatar button {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    flex: 0 0 42px;
+    width: 42px;
+    height: 42px;
+    padding: 0;
+    border: 0;
+    border-radius: 12px;
+    background: #edf2f8;
+    color: #1e293b;
+    cursor: pointer;
+}
+.cabecalho-recorte-avatar .botao-salvar-recorte-avatar {
+    flex-basis: auto;
+    width: auto;
+    padding: 0 13px;
+    gap: 7px;
+    background: #2457c5;
+    color: #fff;
+    font-weight: 700;
+}
+.cabecalho-recorte-avatar button:disabled { opacity: .55; cursor: wait; }
+.instrucao-recorte-avatar {
+    margin: 0 0 16px;
+    color: #64748b;
+    text-align: center;
+    font-size: 13px;
+    line-height: 1.45;
+}
+.area-recorte-avatar {
+    position: relative;
+    width: min(100%, 340px);
+    aspect-ratio: 1;
+    margin: 0 auto;
+    overflow: hidden;
+    background: #111827;
+    touch-action: none;
+    user-select: none;
+}
+.area-recorte-avatar canvas {
+    display: block;
+    width: 100%;
+    height: 100%;
+    touch-action: none;
+    cursor: grab;
+}
+.area-recorte-avatar canvas:active { cursor: grabbing; }
+.mascara-circular-recorte-avatar {
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    box-shadow: 0 0 0 999px rgba(0,0,0,.35);
+    border-radius: 50%;
+    outline: 1px solid rgba(255,255,255,.85);
+}
+.controle-zoom-recorte-avatar {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    width: min(100%, 340px);
+    margin: 20px auto 0;
+    color: #475569;
+}
+.controle-zoom-recorte-avatar input {
+    flex: 1;
+    min-width: 0;
+    accent-color: #2457c5;
+}
+.mensagem-recorte-avatar {
+    min-height: 18px;
+    margin: 12px 0 0;
+    color: #b42318;
+    text-align: center;
+    font-size: 13px;
+}
+body.modo-escuro .conteudo-modal-recorte-avatar {
+    border-color: #40516b;
+    background: #172338;
+    color: #e8eef8;
+}
+body.modo-escuro .cabecalho-recorte-avatar button:not(.botao-salvar-recorte-avatar) {
+    background: #26364f;
+    color: #e8eef8;
+}
+body.modal-recorte-avatar-aberto { overflow: hidden; }
+@media (max-width: 420px) {
+    .conteudo-modal-recorte-avatar { padding: 14px; }
+    .cabecalho-recorte-avatar { gap: 6px; }
+    .cabecalho-recorte-avatar button { flex-basis: 38px; width: 38px; height: 38px; }
+    .cabecalho-recorte-avatar .botao-salvar-recorte-avatar { padding: 0 9px; }
+}
