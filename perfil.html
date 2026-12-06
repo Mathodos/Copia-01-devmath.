@@ -1620,7 +1620,7 @@ if (zoomRecorteAvatar) {
 if (botaoGirarRecorteAvatar) {
     botaoGirarRecorteAvatar.addEventListener("click", function() {
         if (!imagemOriginalRecorteAvatar) return;
-        rotacaoRecorteAvatar = (rotacaoRecorteAvatar + 90) % 360;
+        rotacaoRecorteAvatar = (rotacaoRecorteAvatar + 270) % 360;
         imagemRecorteAvatar = obterImagemRotacionadaAvatar();
         zoomAtualRecorteAvatar = 1;
         zoomRecorteAvatar.value = "1";
