@@ -10343,11 +10343,15 @@ body.modal-recorte-avatar-aberto { overflow: hidden; }
     .cabecalho-recorte-avatar .botao-salvar-recorte-avatar { padding: 0 9px; }
 }
 
-/* Os três controles do editor de avatar usam a cor principal do tema do perfil. */
+/* Os três controles do editor usam o mesmo fundo e a mesma cor de conteúdo. */
 body.pagina-perfil .cabecalho-recorte-avatar button {
     background: var(--perfil-accent, #4169e1);
     border: 1px solid var(--perfil-accent, #4169e1);
     color: #fff;
+}
+body.pagina-perfil .cabecalho-recorte-avatar button svg {
+    color: inherit;
+    stroke: currentColor;
 }
 body.pagina-perfil[data-accent-color="yellow"] .cabecalho-recorte-avatar button {
     color: #172033;
