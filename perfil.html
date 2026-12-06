@@ -1311,6 +1311,16 @@ async function carregarAvatarDaConta() {
             );
         }
 
+        let possuiPremiumAtivo = false;
+        try {
+            const { data: acessoPremium, error: erroAcessoPremium } =
+                await supabaseClient.rpc("ma_get_my_premium_access");
+            if (erroAcessoPremium) throw erroAcessoPremium;
+            possuiPremiumAtivo = acessoPremium?.active === true;
+        } catch (erroAcessoPremium) {
+            console.error("Não foi possível verificar o selo Premium:", erroAcessoPremium);
+        }
+
         const ehDevPrincipal = perfil.tipo_usuario === "dev" &&
             perfil.id === "356e82f3-2ad0-4932-bc2c-e328bc7066d2";
 
@@ -1335,6 +1345,10 @@ async function carregarAvatarDaConta() {
                 elementoSeloNome.textContent = tituloSelecionado.nome;
                 elementoSeloNome.classList.add("raridade-" + tituloSelecionado.raridade);
             }
+        } else if (possuiPremiumAtivo) {
+            if (elementoSeloIcone) elementoSeloIcone.textContent = "👑";
+            if (elementoSeloRotulo) elementoSeloRotulo.textContent = " Selo Premium:";
+            if (elementoSeloNome) elementoSeloNome.textContent = "Premium";
         } else {
             if (elementoSeloIcone) elementoSeloIcone.textContent = "💎";
             if (elementoSeloRotulo) elementoSeloRotulo.textContent = " Selo Premium:";
