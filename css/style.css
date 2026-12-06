@@ -9268,15 +9268,6 @@ body.pagina-perfil-publico .card-perfil.identidade > :not(.perfil-banner-area):n
     z-index: 1;
 }
 
-body.pagina-perfil-publico .card-perfil.identidade > #botaoInformacaoAdminPerfil {
-    position: absolute !important;
-    top: 66px !important;
-    right: 16px !important;
-    left: auto !important;
-    margin: 0 !important;
-    z-index: 5 !important;
-}
-
 body.pagina-perfil-publico .perfil-banner-area {
     height: 175px !important;
 }
@@ -9907,6 +9898,18 @@ body.pagina-perfil-publico .botao-compartilhar-perfil[hidden] {
     display: none !important;
 }
 
+body.pagina-perfil-publico header .botao-informacao-admin-perfil {
+    position: static !important;
+    flex: 0 0 42px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 42px;
+    height: 42px;
+    margin: 0 !important;
+    padding: 0;
+}
+
 body.pagina-perfil-publico header .botao-compartilhar-perfil {
     position: static !important;
     flex: 0 0 42px;
@@ -9915,7 +9918,7 @@ body.pagina-perfil-publico header .botao-compartilhar-perfil {
     justify-content: center;
     width: 42px;
     height: 42px;
-    margin: 0 0 0 auto !important;
+    margin: 0 0 0 10px !important;
     padding: 0;
     border: 1px solid var(--perfil-accent);
     border-radius: 50%;
@@ -9933,10 +9936,6 @@ body.pagina-perfil-publico .botao-compartilhar-perfil:hover {
 body.pagina-perfil-publico .botao-compartilhar-perfil svg {
     width: 21px;
     height: 21px;
-}
-
-body.pagina-perfil-publico .card-perfil.identidade > #botaoInformacaoAdminPerfil {
-    top: 116px !important;
 }
 
 body.pagina-perfil-publico .painel-compartilhar-perfil[hidden] {
