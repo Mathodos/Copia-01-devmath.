@@ -10198,7 +10198,7 @@ body.pagina-perfil-publico .conteudo-painel-compartilhar-perfil.com-imagem-share
 
 /* Somente o card grande do QR Code fica translúcido sobre a imagem. */
 body.pagina-perfil-publico .conteudo-painel-compartilhar-perfil.com-imagem-share-card .card-compartilhar-destaque {
-    background: rgba(255, 255, 255, .18);
+    background: color-mix(in srgb, var(--perfil-accent) 18%, transparent);
     -webkit-backdrop-filter: blur(2px);
     backdrop-filter: blur(2px);
 }
