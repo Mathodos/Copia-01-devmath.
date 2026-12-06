@@ -27,6 +27,15 @@
         font-size: 13px;
         line-height: 1.5;
     }
+
+    body.pagina-perfil #seloConta.selo-premium-ativo {
+        color: #b8860b;
+        font-weight: 700;
+    }
+
+    body.modo-escuro.pagina-perfil #seloConta.selo-premium-ativo {
+        color: #facc15;
+    }
     .lista-avaliacoes-mensais {
         display: grid;
         gap: 10px;
@@ -1280,9 +1289,11 @@ async function carregarAvatarDaConta() {
                 tiposUsuario[perfil.tipo_usuario] || "Aluno";
         }
 
+        const elementoSeloConta = document.getElementById("seloConta");
         const elementoSeloRotulo = document.getElementById("seloContaRotulo");
         const elementoSeloNome = document.getElementById("seloContaNome");
         const elementoSeloIcone = document.getElementById("seloContaIcone");
+        if (elementoSeloConta) elementoSeloConta.classList.remove("selo-premium-ativo");
         const titulosDisponiveis = window.MA_TITULOS_CONQUISTAS || {};
         const tituloSelecionado = titulosDisponiveis[perfil.featured_title] || null;
         const iconesTitulos = {
@@ -1336,6 +1347,11 @@ async function carregarAvatarDaConta() {
                     ehDevPrincipalAtual ? "selo-dev-nome" : "selo-dev-secundario"
                 );
             }
+        } else if (possuiPremiumAtivo) {
+            if (elementoSeloConta) elementoSeloConta.classList.add("selo-premium-ativo");
+            if (elementoSeloIcone) elementoSeloIcone.textContent = "";
+            if (elementoSeloRotulo) elementoSeloRotulo.textContent = "Selo: Premium";
+            if (elementoSeloNome) elementoSeloNome.textContent = "";
         } else if (tituloSelecionado) {
             if (elementoSeloIcone) {
                 elementoSeloIcone.textContent = iconesTitulos[perfil.featured_title] || "";
@@ -1345,10 +1361,6 @@ async function carregarAvatarDaConta() {
                 elementoSeloNome.textContent = tituloSelecionado.nome;
                 elementoSeloNome.classList.add("raridade-" + tituloSelecionado.raridade);
             }
-        } else if (possuiPremiumAtivo) {
-            if (elementoSeloIcone) elementoSeloIcone.textContent = "👑";
-            if (elementoSeloRotulo) elementoSeloRotulo.textContent = " Selo Premium:";
-            if (elementoSeloNome) elementoSeloNome.textContent = "Premium";
         } else {
             if (elementoSeloIcone) elementoSeloIcone.textContent = "💎";
             if (elementoSeloRotulo) elementoSeloRotulo.textContent = " Selo Premium:";
