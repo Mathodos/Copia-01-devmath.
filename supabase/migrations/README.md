@@ -141,6 +141,8 @@ O projeto Supabase `yeinyqmpofdlpskvqqlz` informa **128 migrations aplicadas**, 
 
 1. Criar um arquivo SQL novo nesta pasta, com timestamp UTC no formato `YYYYMMDDHHMMSS_nome_descritivo.sql`.
 2. Revisar o SQL antes da aplicação, incluindo impacto em RLS, grants, funções, triggers, índices e dados existentes.
+
+> **Privilégios de funções:** o default global do role `postgres` agora não concede `EXECUTE` a `PUBLIC` para funções novas. Toda RPC que o frontend precisar chamar deve receber `GRANT EXECUTE` explícito apenas para os roles necessários (`authenticated` e/ou `anon`). Helpers internos devem permanecer sem grants de API.
 3. Aplicar a migration uma única vez no projeto Supabase e conferir o resultado.
 4. Confirmar que a versão e o nome aparecem no histórico do Supabase.
 5. Commitar o arquivo SQL junto com as alterações de frontend/Edge Function relacionadas.
