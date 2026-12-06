@@ -11,7 +11,7 @@
 <title>Perfil - Matemática Avante</title>
 
 
-<link rel="stylesheet" href="css/style.css?v=20261206-darkness-red-beam-edge">
+<link rel="stylesheet" href="css/style.css?v=20261206-share-card-bg-1">
 
 
 <script src="https://unpkg.com/lucide@1.88.0"></script>
@@ -147,11 +147,16 @@
         </section>
         <section class="configuracao-cartao-compartilhamento" aria-labelledby="tituloCartaoCompartilhamento">
             <h3 id="tituloCartaoCompartilhamento">Cartão de compartilhamento</h3>
-            <p>Personalize a aparência do cartão exibido ao compartilhar seu perfil.</p>
-            <button type="button" class="botao-personalizar-cartao-compartilhamento">
-                <i data-lucide="image"></i>
-                <span>Share Card</span>
-            </button>
+            <p>Escolha uma imagem para usar como fundo do painel de compartilhamento do seu perfil.</p>
+            <input type="file" id="uploadShareCard" accept="image/jpeg,image/png,image/webp" hidden>
+            <div class="acoes-banner-perfil">
+                <button type="button" id="botaoEscolherShareCard" class="botao-personalizar-cartao-compartilhamento">
+                    <i data-lucide="image"></i>
+                    <span>Escolher imagem</span>
+                </button>
+                <button type="button" id="botaoRemoverShareCard" class="secundario" hidden>Remover imagem</button>
+            </div>
+            <p id="mensagemShareCard" class="mensagem-banner-perfil" role="status" aria-live="polite"></p>
         </section>
                 <p id="mensagemTemaPerfil" class="mensagem-tema-perfil" role="status" aria-live="polite"></p>
     </div>
@@ -1583,7 +1588,12 @@ if (botaoSair) {
     const botaoRemoverBanner = document.getElementById("botaoRemoverBannerPerfil");
     const mensagemBanner = document.getElementById("mensagemBannerPerfil");
     const areaBanner = document.getElementById("bannerPerfilProprio");
+    const inputShareCard = document.getElementById("uploadShareCard");
+    const botaoEscolherShareCard = document.getElementById("botaoEscolherShareCard");
+    const botaoRemoverShareCard = document.getElementById("botaoRemoverShareCard");
+    const mensagemShareCard = document.getElementById("mensagemShareCard");
     let caminhoBannerAtual = null;
+    let caminhoShareCardAtual = null;
 
     function mostrarBannerPerfil(caminho) {
         if (!areaBanner) return;
@@ -1729,6 +1739,116 @@ if (botaoSair) {
 
 
 
+    async function carregarShareCardSalvo() {
+        if (typeof supabaseClient === "undefined" || !supabaseClient) return;
+        try {
+            const { data, error } = await supabaseClient.rpc("ma_get_my_profile_share_card");
+            if (error) throw error;
+            caminhoShareCardAtual = data || null;
+            if (botaoRemoverShareCard) botaoRemoverShareCard.hidden = !caminhoShareCardAtual;
+        } catch (erro) {
+            console.error("Não foi possível carregar o Share Card:", erro);
+        }
+    }
+
+    if (botaoEscolherShareCard && inputShareCard) {
+        botaoEscolherShareCard.addEventListener("click", () => inputShareCard.click());
+        inputShareCard.addEventListener("change", async function() {
+            const arquivo = inputShareCard.files && inputShareCard.files[0];
+            inputShareCard.value = "";
+            if (!arquivo) return;
+            if (!["image/jpeg", "image/png", "image/webp"].includes(arquivo.type)) {
+                mensagemShareCard.textContent = "Use uma imagem JPG, PNG ou WEBP.";
+                return;
+            }
+            if (arquivo.size > 5 * 1024 * 1024) {
+                mensagemShareCard.textContent = "A imagem original deve ter no máximo 5 MB.";
+                return;
+            }
+
+            botaoEscolherShareCard.disabled = true;
+            if (botaoRemoverShareCard) botaoRemoverShareCard.disabled = true;
+            mensagemShareCard.textContent = "Preparando imagem...";
+            let novoCaminho = null;
+
+            try {
+                const { data: authData, error: authError } = await supabaseClient.auth.getUser();
+                if (authError || !authData?.user) throw authError || new Error("Faça login novamente.");
+
+                const otimizado = await prepararBannerParaUpload(arquivo);
+                const extensao = otimizado.type === "image/webp" ? "webp" :
+                    otimizado.type === "image/png" ? "png" : "jpeg";
+                novoCaminho = authData.user.id + "/share-card-" + crypto.randomUUID() + "." + extensao;
+
+                const { error: uploadError } = await supabaseClient.storage
+                    .from("share-cards")
+                    .upload(novoCaminho, otimizado, {
+                        cacheControl: "300",
+                        contentType: otimizado.type || arquivo.type,
+                        upsert: false
+                    });
+                if (uploadError) throw uploadError;
+
+                const { data, error } = await supabaseClient.rpc(
+                    "ma_set_my_profile_share_card",
+                    { p_share_card_path: novoCaminho }
+                );
+                if (error) throw error;
+
+                const caminhoAnterior = caminhoShareCardAtual;
+                caminhoShareCardAtual = data || novoCaminho;
+                if (botaoRemoverShareCard) botaoRemoverShareCard.hidden = false;
+
+                if (caminhoAnterior && caminhoAnterior !== caminhoShareCardAtual) {
+                    const { error: remocaoErro } = await supabaseClient.storage
+                        .from("share-cards").remove([caminhoAnterior]);
+                    if (remocaoErro) console.warn("Share Card anterior não pôde ser removido:", remocaoErro);
+                }
+                mensagemShareCard.textContent = "Imagem salva. Ela será exibida no fundo do painel de compartilhamento.";
+            } catch (erro) {
+                if (novoCaminho) {
+                    await supabaseClient.storage.from("share-cards").remove([novoCaminho]);
+                }
+                console.error("Não foi possível salvar o Share Card:", erro);
+                mensagemShareCard.textContent = erro?.message || "Não foi possível salvar a imagem.";
+            } finally {
+                botaoEscolherShareCard.disabled = false;
+                if (botaoRemoverShareCard) botaoRemoverShareCard.disabled = false;
+            }
+        });
+    }
+
+    if (botaoRemoverShareCard) {
+        botaoRemoverShareCard.addEventListener("click", async function() {
+            if (!caminhoShareCardAtual) return;
+            botaoRemoverShareCard.disabled = true;
+            if (botaoEscolherShareCard) botaoEscolherShareCard.disabled = true;
+            mensagemShareCard.textContent = "Removendo imagem...";
+            const caminhoAnterior = caminhoShareCardAtual;
+
+            try {
+                const { error } = await supabaseClient.rpc(
+                    "ma_set_my_profile_share_card",
+                    { p_share_card_path: null }
+                );
+                if (error) throw error;
+
+                caminhoShareCardAtual = null;
+                botaoRemoverShareCard.hidden = true;
+                const { error: remocaoErro } = await supabaseClient.storage
+                    .from("share-cards").remove([caminhoAnterior]);
+                if (remocaoErro) console.warn("Share Card desvinculado, mas o arquivo antigo não pôde ser removido:", remocaoErro);
+                mensagemShareCard.textContent = "Imagem removida.";
+            } catch (erro) {
+                console.error("Não foi possível remover o Share Card:", erro);
+                mensagemShareCard.textContent = erro?.message || "Não foi possível remover a imagem.";
+            } finally {
+                botaoRemoverShareCard.disabled = false;
+                if (botaoEscolherShareCard) botaoEscolherShareCard.disabled = false;
+            }
+        });
+    }
+
     function aplicarCorPerfil(cor) {
         const corValida = coresPermitidas.includes(cor) ? cor : "blue";
         document.body.dataset.accentColor = corValida;
@@ -1795,6 +1915,7 @@ if (botaoSair) {
 
     carregarCorSalva();
     carregarBannerSalvo();
+    carregarShareCardSalvo();
 })();
 </script>
 
