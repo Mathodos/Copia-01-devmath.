@@ -16,7 +16,7 @@
         }
     </style>
     <title>Perfil público - Matemática Avante</title>
-    <link rel="stylesheet" href="css/style.css?v=20261206-share-theme-2">
+    <link rel="stylesheet" href="css/style.css?v=20261206-share-qr-1">
     <script src="https://unpkg.com/lucide@1.88.0"></script>
     <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.120.0"></script>
     <link rel="manifest" href="manifest.webmanifest">
@@ -216,7 +216,7 @@
                 <i data-lucide="x"></i>
             </button>
         </div>
-        <div class="card-compartilhar-destaque" aria-label="Espaço reservado para conteúdo futuro"></div>
+        <div class="card-compartilhar-destaque" aria-label="Código QR do perfil público"><div id="qrPerfilPublico" class="qr-perfil-publico" role="img" aria-label="Código QR para abrir este perfil"></div></div>
         <div class="card-link-compartilhar-perfil">
             <span id="linkCompartilharPerfil" class="texto-link-compartilhar-perfil"></span>
             <button id="copiarLinkPerfilPublico" type="button" aria-label="Copiar link do perfil" title="Copiar link">
@@ -229,6 +229,7 @@
 
 <script src="js/script.js?v=20261205-celestial-frame1"></script>
     <script src="js/notificacoes-push.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/qrcodejs@1.0.0/qrcode.min.js"></script>
 
 <script>
 
@@ -1419,9 +1420,10 @@ async function carregarPerfilPublico() {
     const botaoFechar = document.getElementById("fecharPainelCompartilharPerfil");
     const botaoCopiar = document.getElementById("copiarLinkPerfilPublico");
     const elementoLink = document.getElementById("linkCompartilharPerfil");
+    const elementoQr = document.getElementById("qrPerfilPublico");
     const status = document.getElementById("statusCompartilharPerfil");
 
-    if (!botaoAbrir || !painel || !botaoFechar || !botaoCopiar || !elementoLink || !status) return;
+    if (!botaoAbrir || !painel || !botaoFechar || !botaoCopiar || !elementoLink || !elementoQr || !status) return;
 
     function fecharPainel() {
         painel.hidden = true;
@@ -1440,7 +1442,20 @@ async function carregarPerfilPublico() {
         if (!link) return;
         elementoLink.textContent = link;
         elementoLink.title = link;
-        status.textContent = "";
+        elementoQr.replaceChildren();
+        if (typeof QRCode === "function") {
+            new QRCode(elementoQr, {
+                text: link,
+                width: 192,
+                height: 192,
+                colorDark: "#000000",
+                colorLight: "#ffffff",
+                correctLevel: QRCode.CorrectLevel.M
+            });
+            status.textContent = "";
+        } else {
+            status.textContent = "Não foi possível gerar o código QR. Use o link abaixo.";
+        }
         painel.hidden = false;
         if (window.lucide) window.lucide.createIcons();
     });
