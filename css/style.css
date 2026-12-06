@@ -10233,6 +10233,9 @@ body.pagina-perfil-publico .conteudo-painel-compartilhar-perfil.com-imagem-share
     gap: 10px;
     margin-bottom: 14px;
 }
+.cabecalho-recorte-avatar > button:first-child {
+    margin-right: auto;
+}
 .cabecalho-recorte-avatar h2 {
     flex: 1;
     margin: 0;
