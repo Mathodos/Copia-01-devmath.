@@ -9893,6 +9893,16 @@ body.pagina-perfil .amostra-moldura.moldura-sanguinea > i { position:relative; z
 }
 
 
+
+/* Cabeçalho do perfil público: botões sem contorno circular. */
+body.pagina-perfil-publico header .botao-informacao-admin-perfil,
+body.pagina-perfil-publico header .botao-compartilhar-perfil {
+    border: none !important;
+    border-radius: 0 !important;
+    background: transparent !important;
+    box-shadow: none !important;
+}
+
 /* Compartilhamento do perfil público: usa a paleta definida pelo dono do perfil. */
 body.pagina-perfil-publico .botao-compartilhar-perfil[hidden] {
     display: none !important;
