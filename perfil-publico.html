@@ -16,7 +16,7 @@
         }
     </style>
     <title>Perfil público - Matemática Avante</title>
-    <link rel="stylesheet" href="css/style.css?v=20261206-share-card-bg-1">
+    <link rel="stylesheet" href="css/style.css?v=20261206-premium-badge-1">
     <script src="https://unpkg.com/lucide@1.88.0"></script>
     <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.120.0"></script>
     <link rel="manifest" href="manifest.webmanifest">
@@ -1269,7 +1269,7 @@ async function carregarPerfilPublico() {
         }
 
         const selo = document.getElementById("seloPerfilPublico");
-        selo.classList.remove("selo-dev-nome", "selo-dev-secundario");
+        selo.classList.remove("selo-dev-nome", "selo-dev-secundario", "selo-premium");
         selo.removeAttribute("title");
 
         if (perfil.tipo_usuario === "dev") {
@@ -1284,6 +1284,22 @@ async function carregarPerfilPublico() {
         } else {
             selo.textContent = "";
             selo.hidden = true;
+
+            try {
+                const { data: possuiPremium, error: erroPremium } = await supabaseClient.rpc(
+                    "get_public_profile_premium",
+                    { p_username: perfil.username }
+                );
+                if (erroPremium) throw erroPremium;
+
+                if (possuiPremium === true) {
+                    selo.textContent = "👑 Selo: Premium";
+                    selo.classList.add("selo-premium");
+                    selo.hidden = false;
+                }
+            } catch (erroPremium) {
+                console.warn("Não foi possível carregar o selo Premium do perfil:", erroPremium);
+            }
         }
 
         const elementoTitulo = document.getElementById("tituloDestaquePerfilPublico");
