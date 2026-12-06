@@ -10336,22 +10336,16 @@ body.modal-recorte-avatar-aberto { overflow: hidden; }
     .cabecalho-recorte-avatar .botao-salvar-recorte-avatar { padding: 0 9px; }
 }
 
-/* Os controles do editor de avatar acompanham o tema escolhido no perfil. */
-body.pagina-perfil .cabecalho-recorte-avatar button:not(.botao-salvar-recorte-avatar) {
-    background: var(--perfil-accent-soft, #eff6ff);
-    border: 1px solid var(--perfil-accent-border, #bfdbfe);
-    color: var(--perfil-accent-strong, #1e3a8a);
-}
-body.pagina-perfil .cabecalho-recorte-avatar button:not(.botao-salvar-recorte-avatar):hover {
-    background: var(--perfil-accent-muted, #dbeafe);
-}
-body.pagina-perfil .cabecalho-recorte-avatar .botao-salvar-recorte-avatar {
+/* Os três controles do editor de avatar usam a cor principal do tema do perfil. */
+body.pagina-perfil .cabecalho-recorte-avatar button {
     background: var(--perfil-accent, #4169e1);
+    border: 1px solid var(--perfil-accent, #4169e1);
     color: #fff;
 }
-body.pagina-perfil[data-accent-color="yellow"] .cabecalho-recorte-avatar .botao-salvar-recorte-avatar {
+body.pagina-perfil[data-accent-color="yellow"] .cabecalho-recorte-avatar button {
     color: #172033;
 }
-body.pagina-perfil .cabecalho-recorte-avatar .botao-salvar-recorte-avatar:hover {
+body.pagina-perfil .cabecalho-recorte-avatar button:hover {
     background: var(--perfil-accent-hover, #294ec5);
+    border-color: var(--perfil-accent-hover, #294ec5);
 }
