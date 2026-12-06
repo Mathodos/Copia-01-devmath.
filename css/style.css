@@ -3543,6 +3543,15 @@ html.verificando-sessao:has(body.modo-escuro)::before {
     color: #FFD54F;
 }
 
+.identidade .selo-premium {
+    color: #d4a900;
+    font-weight: 700;
+}
+
+.modo-escuro .identidade .selo-premium {
+    color: #FFD54F;
+}
+
 .identidade .selo-dev-secundario {
     color: #1596a8;
     font-weight: 700;
