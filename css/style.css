@@ -9995,3 +9995,167 @@ body.pagina-perfil .amostra-moldura.moldura-sanguinea > i { position:relative; z
     body.pagina-perfil .amostra-moldura.moldura-sanguinea::before,
     body.pagina-perfil .amostra-moldura.moldura-sanguinea::after { animation:none !important; }
 }
+
+
+/* Compartilhamento do perfil público. */
+body.pagina-perfil-publico .botao-compartilhar-perfil[hidden] {
+    display: none !important;
+}
+
+body.pagina-perfil-publico .botao-compartilhar-perfil {
+    position: absolute !important;
+    top: 66px !important;
+    right: 16px !important;
+    left: auto !important;
+    z-index: 5 !important;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 42px;
+    height: 42px;
+    margin: 0 !important;
+    padding: 0;
+    border: 1px solid var(--perfil-accent);
+    border-radius: 50%;
+    background: var(--perfil-accent-strong);
+    color: #fff;
+    cursor: pointer;
+    transition: transform .2s, background .2s;
+}
+
+body.pagina-perfil-publico .botao-compartilhar-perfil:hover {
+    transform: scale(1.08);
+    background: var(--perfil-accent-hover);
+}
+
+body.pagina-perfil-publico .botao-compartilhar-perfil svg {
+    width: 21px;
+    height: 21px;
+}
+
+body.pagina-perfil-publico .card-perfil.identidade > #botaoInformacaoAdminPerfil {
+    top: 116px !important;
+}
+
+body.pagina-perfil-publico .painel-compartilhar-perfil[hidden] {
+    display: none !important;
+}
+
+body.pagina-perfil-publico .painel-compartilhar-perfil {
+    position: fixed;
+    inset: 0;
+    z-index: 10050;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 20px;
+    background: rgba(8, 18, 35, .68);
+    backdrop-filter: blur(5px);
+}
+
+body.pagina-perfil-publico .conteudo-painel-compartilhar-perfil {
+    width: min(100%, 460px);
+    padding: 20px;
+    border: 1px solid rgba(130, 160, 205, .28);
+    border-radius: 20px;
+    background: var(--card, #fff);
+    color: var(--texto, #172033);
+    box-shadow: 0 24px 70px rgba(0, 0, 0, .28);
+}
+
+body.pagina-perfil-publico .cabecalho-painel-compartilhar-perfil {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    margin-bottom: 16px;
+}
+
+body.pagina-perfil-publico .cabecalho-painel-compartilhar-perfil h2 {
+    margin: 0;
+    font-size: 19px;
+}
+
+body.pagina-perfil-publico .cabecalho-painel-compartilhar-perfil > button,
+body.pagina-perfil-publico .card-link-compartilhar-perfil > button {
+    flex: 0 0 auto;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 40px;
+    height: 40px;
+    padding: 0;
+    border: 0;
+    border-radius: 12px;
+    background: var(--perfil-accent-strong);
+    color: #fff;
+    cursor: pointer;
+}
+
+body.pagina-perfil-publico .cabecalho-painel-compartilhar-perfil > button {
+    width: 36px;
+    height: 36px;
+    background: transparent;
+    color: inherit;
+}
+
+body.pagina-perfil-publico .card-compartilhar-destaque {
+    width: 100%;
+    min-height: 230px;
+    margin-bottom: 14px;
+    border: 1px solid rgba(120, 145, 180, .22);
+    border-radius: 16px;
+    background: rgba(120, 145, 180, .07);
+}
+
+body.pagina-perfil-publico .card-link-compartilhar-perfil {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    min-width: 0;
+    padding: 10px 10px 10px 14px;
+    border: 1px solid rgba(120, 145, 180, .25);
+    border-radius: 14px;
+    background: rgba(120, 145, 180, .06);
+}
+
+body.pagina-perfil-publico .texto-link-compartilhar-perfil {
+    flex: 1 1 auto;
+    min-width: 0;
+    overflow-wrap: anywhere;
+    color: inherit;
+    font-size: 13px;
+    line-height: 1.45;
+}
+
+body.pagina-perfil-publico .card-link-compartilhar-perfil > button:disabled {
+    opacity: .6;
+    cursor: wait;
+}
+
+body.pagina-perfil-publico .status-compartilhar-perfil {
+    min-height: 18px;
+    margin: 10px 2px 0;
+    color: var(--texto-secundario, #64748b);
+    font-size: 12px;
+}
+
+body.modo-escuro.pagina-perfil-publico .conteudo-painel-compartilhar-perfil {
+    background: #14243b;
+    color: #e8eef8;
+}
+
+body.modo-escuro.pagina-perfil-publico .card-compartilhar-destaque,
+body.modo-escuro.pagina-perfil-publico .card-link-compartilhar-perfil {
+    border-color: rgba(140, 170, 210, .22);
+    background: rgba(130, 160, 205, .09);
+}
+
+@media (max-width: 420px) {
+    body.pagina-perfil-publico .conteudo-painel-compartilhar-perfil {
+        padding: 16px;
+    }
+    body.pagina-perfil-publico .card-compartilhar-destaque {
+        min-height: 200px;
+    }
+}
