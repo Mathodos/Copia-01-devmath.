@@ -10176,3 +10176,34 @@ body.modo-escuro.pagina-perfil-publico .card-link-compartilhar-perfil {
         min-height: 200px;
     }
 }
+
+
+/* QR Code do perfil compartilhado: padrão preto no branco para leitura fácil. */
+body.pagina-perfil-publico .card-compartilhar-destaque {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 18px;
+}
+
+body.pagina-perfil-publico .qr-perfil-publico {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 216px;
+    height: 216px;
+    max-width: 100%;
+    padding: 12px;
+    border-radius: 8px;
+    background: #fff;
+    box-shadow: 0 2px 10px rgba(0, 0, 0, .14);
+}
+
+body.pagina-perfil-publico .qr-perfil-publico img,
+body.pagina-perfil-publico .qr-perfil-publico canvas {
+    display: block;
+    width: 192px !important;
+    height: 192px !important;
+    max-width: 100%;
+    image-rendering: pixelated;
+}
