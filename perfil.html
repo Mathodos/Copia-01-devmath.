@@ -1122,7 +1122,7 @@ async function prepararAvatarParaUpload(arquivo) {
 
 }
 
-async function salvarAvatarNaNuvem(arquivo, usuario) {
+async function salvarAvatarNaNuvem(arquivo, usuario, preservarQualidade = false) {
 
     if (!TIPOS_AVATAR_PERMITIDOS.includes(arquivo.type)) {
         throw new Error("Use uma imagem JPG, PNG ou WEBP.");
@@ -1142,7 +1142,7 @@ async function salvarAvatarNaNuvem(arquivo, usuario) {
         throw erroLeitura || new Error("Não foi possível localizar seu perfil.");
     }
 
-    const arquivoOtimizado = await prepararAvatarParaUpload(arquivo);
+    const arquivoOtimizado = preservarQualidade ? arquivo : await prepararAvatarParaUpload(arquivo);
     const tipoArquivo = arquivoOtimizado.type || arquivo.type;
     const extensoes = {
         "image/jpeg": "jpeg",
@@ -1541,18 +1541,22 @@ async function gerarImagemRecortadaAvatar() {
     const ladoOrigem = tamanhoVisual / escala;
     const xOrigem = -deslocamentoXRecorteAvatar / escala;
     const yOrigem = -deslocamentoYRecorteAvatar / escala;
+    // Mantém a resolução nativa da área selecionada, sem forçar 512x512.
+    // O limite de 4096px evita canvases excessivamente grandes em celulares.
+    const ladoFinal = Math.max(1, Math.min(4096, Math.round(ladoOrigem)));
     const canvasFinal = document.createElement("canvas");
-    canvasFinal.width = 512;
-    canvasFinal.height = 512;
+    canvasFinal.width = ladoFinal;
+    canvasFinal.height = ladoFinal;
 
     const contexto = canvasFinal.getContext("2d");
     if (!contexto) throw new Error("Não foi possível processar o recorte da foto.");
 
     contexto.imageSmoothingEnabled = true;
     contexto.imageSmoothingQuality = "high";
-    contexto.drawImage(imagemRecorteAvatar, xOrigem, yOrigem, ladoOrigem, ladoOrigem, 0, 0, 512, 512);
+    contexto.drawImage(imagemRecorteAvatar, xOrigem, yOrigem, ladoOrigem, ladoOrigem, 0, 0, ladoFinal, ladoFinal);
 
-    const blob = await new Promise(resolve => canvasFinal.toBlob(resolve, "image/webp", 0.88));
+    // WebP em qualidade alta reduz perdas sem recomprimir depois para 512px.
+    const blob = await new Promise(resolve => canvasFinal.toBlob(resolve, "image/webp", 0.95));
     if (!blob || !blob.size) throw new Error("Não foi possível gerar a imagem recortada.");
     return blob;
 }
@@ -1656,7 +1660,7 @@ if (botaoSalvarRecorteAvatar) {
 
             const imagemRecortada = await gerarImagemRecortadaAvatar();
             const arquivoRecortado = new File([imagemRecortada], "avatar-recortado.webp", { type: "image/webp" });
-            const caminho = await salvarAvatarNaNuvem(arquivoRecortado, user);
+            const caminho = await salvarAvatarNaNuvem(arquivoRecortado, user, true);
 
             localStorage.setItem("avatarPath:" + user.id, caminho);
             mostrarFotoPerfil(obterUrlPublicaAvatar(caminho));
