@@ -11,7 +11,7 @@
 <title>Perfil - Matemática Avante</title>
 
 
-<link rel="stylesheet" href="css/style.css?v=20261206-share-card-bg-1">
+<link rel="stylesheet" href="css/style.css?v=20261206-avatar-crop-1">
 
 
 <script src="https://unpkg.com/lucide@1.88.0"></script>
@@ -577,6 +577,37 @@ Sair
 
 </div>
 
+
+
+<!-- EDITOR DE RECORTE DO AVATAR -->
+<div id="modalRecorteAvatar" class="modal-recorte-avatar" hidden>
+    <section class="conteudo-modal-recorte-avatar" role="dialog" aria-modal="true" aria-labelledby="tituloRecorteAvatar">
+        <header class="cabecalho-recorte-avatar">
+            <button type="button" id="voltarRecorteAvatar" aria-label="Escolher outra foto" title="Escolher outra foto">
+                <i data-lucide="arrow-left"></i>
+            </button>
+            <h2 id="tituloRecorteAvatar">Ajustar foto</h2>
+            <button type="button" id="girarRecorteAvatar" aria-label="Girar foto 90 graus para a esquerda" title="Girar para a esquerda">
+                <i data-lucide="rotate-ccw"></i>
+            </button>
+            <button type="button" id="salvarRecorteAvatar" class="botao-salvar-recorte-avatar">
+                <i data-lucide="check"></i>
+                <span>Salvar</span>
+            </button>
+        </header>
+        <p class="instrucao-recorte-avatar">Arraste a foto para ajustar o enquadramento e use o controle para ampliar.</p>
+        <div class="area-recorte-avatar">
+            <canvas id="canvasRecorteAvatar" width="320" height="320" aria-label="Área de recorte da foto"></canvas>
+            <span class="mascara-circular-recorte-avatar" aria-hidden="true"></span>
+        </div>
+        <label class="controle-zoom-recorte-avatar" for="zoomRecorteAvatar">
+            <i data-lucide="minus"></i>
+            <input id="zoomRecorteAvatar" type="range" min="1" max="3" step="0.01" value="1">
+            <i data-lucide="plus"></i>
+        </label>
+        <p id="mensagemRecorteAvatar" class="mensagem-recorte-avatar" role="status" aria-live="polite"></p>
+    </section>
+</div>
 
 <!-- JANELA DE EDIÇÃO DO PERFIL -->
 
@@ -1387,67 +1418,271 @@ async function carregarAvatarDaConta() {
 }
 
 
+
+const modalRecorteAvatar = document.getElementById("modalRecorteAvatar");
+const canvasRecorteAvatar = document.getElementById("canvasRecorteAvatar");
+const contextoRecorteAvatar = canvasRecorteAvatar ? canvasRecorteAvatar.getContext("2d") : null;
+const zoomRecorteAvatar = document.getElementById("zoomRecorteAvatar");
+const mensagemRecorteAvatar = document.getElementById("mensagemRecorteAvatar");
+const botaoVoltarRecorteAvatar = document.getElementById("voltarRecorteAvatar");
+const botaoGirarRecorteAvatar = document.getElementById("girarRecorteAvatar");
+const botaoSalvarRecorteAvatar = document.getElementById("salvarRecorteAvatar");
+
+let imagemOriginalRecorteAvatar = null;
+let imagemRecorteAvatar = null;
+let urlTemporariaRecorteAvatar = null;
+let rotacaoRecorteAvatar = 0;
+let zoomAtualRecorteAvatar = 1;
+let deslocamentoXRecorteAvatar = 0;
+let deslocamentoYRecorteAvatar = 0;
+let arrastandoRecorteAvatar = false;
+let ponteiroXRecorteAvatar = 0;
+let ponteiroYRecorteAvatar = 0;
+
+function obterImagemRotacionadaAvatar() {
+    if (!imagemOriginalRecorteAvatar) return null;
+
+    const angulo = ((rotacaoRecorteAvatar % 360) + 360) % 360;
+    const trocaDimensoes = angulo === 90 || angulo === 270;
+    const canvas = document.createElement("canvas");
+    canvas.width = trocaDimensoes ? imagemOriginalRecorteAvatar.height : imagemOriginalRecorteAvatar.width;
+    canvas.height = trocaDimensoes ? imagemOriginalRecorteAvatar.width : imagemOriginalRecorteAvatar.height;
+
+    const contexto = canvas.getContext("2d");
+    contexto.translate(canvas.width / 2, canvas.height / 2);
+    contexto.rotate(angulo * Math.PI / 180);
+    contexto.drawImage(
+        imagemOriginalRecorteAvatar,
+        -imagemOriginalRecorteAvatar.width / 2,
+        -imagemOriginalRecorteAvatar.height / 2
+    );
+
+    return canvas;
+}
+
+function limitarPosicaoRecorteAvatar() {
+    if (!imagemRecorteAvatar || !canvasRecorteAvatar) return;
+
+    const tamanho = canvasRecorteAvatar.width;
+    const escala = Math.max(tamanho / imagemRecorteAvatar.width, tamanho / imagemRecorteAvatar.height) * zoomAtualRecorteAvatar;
+    const largura = imagemRecorteAvatar.width * escala;
+    const altura = imagemRecorteAvatar.height * escala;
+
+    deslocamentoXRecorteAvatar = Math.min(0, Math.max(tamanho - largura, deslocamentoXRecorteAvatar));
+    deslocamentoYRecorteAvatar = Math.min(0, Math.max(tamanho - altura, deslocamentoYRecorteAvatar));
+}
+
+function desenharRecorteAvatar() {
+    if (!contextoRecorteAvatar || !imagemRecorteAvatar) return;
+
+    const tamanho = canvasRecorteAvatar.width;
+    const escala = Math.max(tamanho / imagemRecorteAvatar.width, tamanho / imagemRecorteAvatar.height) * zoomAtualRecorteAvatar;
+    const largura = imagemRecorteAvatar.width * escala;
+    const altura = imagemRecorteAvatar.height * escala;
+
+    limitarPosicaoRecorteAvatar();
+    contextoRecorteAvatar.clearRect(0, 0, tamanho, tamanho);
+    contextoRecorteAvatar.drawImage(imagemRecorteAvatar, deslocamentoXRecorteAvatar, deslocamentoYRecorteAvatar, largura, altura);
+}
+
+function abrirEditorRecorteAvatar(arquivo) {
+    if (!modalRecorteAvatar || !canvasRecorteAvatar || !contextoRecorteAvatar) {
+        throw new Error("Não foi possível abrir o editor de recorte neste navegador.");
+    }
+
+    if (urlTemporariaRecorteAvatar) URL.revokeObjectURL(urlTemporariaRecorteAvatar);
+    urlTemporariaRecorteAvatar = URL.createObjectURL(arquivo);
+    const imagem = new Image();
+
+    imagem.onload = function() {
+        imagemOriginalRecorteAvatar = imagem;
+        rotacaoRecorteAvatar = 0;
+        zoomAtualRecorteAvatar = 1;
+        deslocamentoXRecorteAvatar = 0;
+        deslocamentoYRecorteAvatar = 0;
+        zoomRecorteAvatar.value = "1";
+        imagemRecorteAvatar = obterImagemRotacionadaAvatar();
+
+        const tamanho = canvasRecorteAvatar.width;
+        const escala = Math.max(tamanho / imagemRecorteAvatar.width, tamanho / imagemRecorteAvatar.height);
+        deslocamentoXRecorteAvatar = (tamanho - imagemRecorteAvatar.width * escala) / 2;
+        deslocamentoYRecorteAvatar = (tamanho - imagemRecorteAvatar.height * escala) / 2;
+
+        mensagemRecorteAvatar.textContent = "";
+        modalRecorteAvatar.hidden = false;
+        document.body.classList.add("modal-recorte-avatar-aberto");
+        desenharRecorteAvatar();
+        if (window.lucide) window.lucide.createIcons();
+    };
+
+    imagem.onerror = function() {
+        if (urlTemporariaRecorteAvatar) URL.revokeObjectURL(urlTemporariaRecorteAvatar);
+        urlTemporariaRecorteAvatar = null;
+        throw new Error("Não foi possível abrir essa imagem. Escolha outra foto.");
+    };
+
+    imagem.src = urlTemporariaRecorteAvatar;
+}
+
+function fecharEditorRecorteAvatar() {
+    if (modalRecorteAvatar) modalRecorteAvatar.hidden = true;
+    document.body.classList.remove("modal-recorte-avatar-aberto");
+    imagemOriginalRecorteAvatar = null;
+    imagemRecorteAvatar = null;
+    if (urlTemporariaRecorteAvatar) URL.revokeObjectURL(urlTemporariaRecorteAvatar);
+    urlTemporariaRecorteAvatar = null;
+}
+
+async function gerarImagemRecortadaAvatar() {
+    if (!imagemRecorteAvatar) throw new Error("Selecione uma foto antes de salvar.");
+
+    const tamanhoVisual = canvasRecorteAvatar.width;
+    const escala = Math.max(tamanhoVisual / imagemRecorteAvatar.width, tamanhoVisual / imagemRecorteAvatar.height) * zoomAtualRecorteAvatar;
+    const ladoOrigem = tamanhoVisual / escala;
+    const xOrigem = -deslocamentoXRecorteAvatar / escala;
+    const yOrigem = -deslocamentoYRecorteAvatar / escala;
+    const canvasFinal = document.createElement("canvas");
+    canvasFinal.width = 512;
+    canvasFinal.height = 512;
+
+    const contexto = canvasFinal.getContext("2d");
+    if (!contexto) throw new Error("Não foi possível processar o recorte da foto.");
+
+    contexto.imageSmoothingEnabled = true;
+    contexto.imageSmoothingQuality = "high";
+    contexto.drawImage(imagemRecorteAvatar, xOrigem, yOrigem, ladoOrigem, ladoOrigem, 0, 0, 512, 512);
+
+    const blob = await new Promise(resolve => canvasFinal.toBlob(resolve, "image/webp", 0.88));
+    if (!blob || !blob.size) throw new Error("Não foi possível gerar a imagem recortada.");
+    return blob;
+}
+
 if (uploadFoto) {
-
-    uploadFoto.addEventListener("change", async function() {
-
+    uploadFoto.addEventListener("change", function() {
         const arquivo = this.files && this.files[0];
+        if (!arquivo) return;
 
-        if (!arquivo) {
+        if (!TIPOS_AVATAR_PERMITIDOS.includes(arquivo.type)) {
+            alert("Use uma imagem JPG, PNG ou WEBP.");
+            this.value = "";
+            return;
+        }
+
+        if (arquivo.size > 5 * 1024 * 1024) {
+            alert("A imagem deve ter no máximo 5 MB.");
+            this.value = "";
             return;
         }
 
         try {
-
-            if (!supabaseClient) {
-                throw new Error("Não foi possível conectar ao servidor.");
-            }
-
-            const {
-                data: { user },
-                error: erroUsuario
-            } = await supabaseClient.auth.getUser();
-
-            if (erroUsuario || !user) {
-                throw new Error("Sua sessão expirou. Entre novamente.");
-            }
-
-            botaoAlterarAvatar.disabled = true;
-
-            await salvarAvatarNaNuvem(arquivo, user);
-
-            const { data: perfilAtualizado, error } = await supabaseClient
-                .from("profiles")
-                .select("avatar_path")
-                .eq("id", user.id)
-                .single();
-
-            if (error || !perfilAtualizado) {
-                throw error || new Error("Não foi possível confirmar a foto salva.");
-            }
-
-            localStorage.setItem("avatarPath:" + user.id, perfilAtualizado.avatar_path);
-            mostrarFotoPerfil(obterUrlPublicaAvatar(perfilAtualizado.avatar_path));
-
-            localStorage.removeItem("fotoPerfil");
-
-            alert("Foto de perfil salva na sua conta.");
-
+            abrirEditorRecorteAvatar(arquivo);
         } catch (erro) {
-
-            console.error("Erro ao salvar foto de perfil:", erro);
-            alert(erro.message || "Não foi possível salvar a foto.");
-
-        } finally {
-
-            botaoAlterarAvatar.disabled = false;
-            uploadFoto.value = "";
-
+            console.error("Erro ao abrir editor de avatar:", erro);
+            alert(erro.message || "Não foi possível abrir o editor de foto.");
+            this.value = "";
         }
+    });
+}
 
+if (canvasRecorteAvatar) {
+    canvasRecorteAvatar.addEventListener("pointerdown", function(evento) {
+        if (!imagemRecorteAvatar) return;
+        arrastandoRecorteAvatar = true;
+        ponteiroXRecorteAvatar = evento.clientX;
+        ponteiroYRecorteAvatar = evento.clientY;
+        canvasRecorteAvatar.setPointerCapture(evento.pointerId);
     });
 
+    canvasRecorteAvatar.addEventListener("pointermove", function(evento) {
+        if (!arrastandoRecorteAvatar) return;
+        const escalaX = canvasRecorteAvatar.width / canvasRecorteAvatar.getBoundingClientRect().width;
+        const escalaY = canvasRecorteAvatar.height / canvasRecorteAvatar.getBoundingClientRect().height;
+        deslocamentoXRecorteAvatar += (evento.clientX - ponteiroXRecorteAvatar) * escalaX;
+        deslocamentoYRecorteAvatar += (evento.clientY - ponteiroYRecorteAvatar) * escalaY;
+        ponteiroXRecorteAvatar = evento.clientX;
+        ponteiroYRecorteAvatar = evento.clientY;
+        desenharRecorteAvatar();
+    });
+
+    const encerrarArrasteRecorteAvatar = () => { arrastandoRecorteAvatar = false; };
+    canvasRecorteAvatar.addEventListener("pointerup", encerrarArrasteRecorteAvatar);
+    canvasRecorteAvatar.addEventListener("pointercancel", encerrarArrasteRecorteAvatar);
+    canvasRecorteAvatar.addEventListener("lostpointercapture", encerrarArrasteRecorteAvatar);
 }
+
+if (zoomRecorteAvatar) {
+    zoomRecorteAvatar.addEventListener("input", function() {
+        zoomAtualRecorteAvatar = Number(this.value) || 1;
+        desenharRecorteAvatar();
+    });
+}
+
+if (botaoGirarRecorteAvatar) {
+    botaoGirarRecorteAvatar.addEventListener("click", function() {
+        if (!imagemOriginalRecorteAvatar) return;
+        rotacaoRecorteAvatar = (rotacaoRecorteAvatar + 90) % 360;
+        imagemRecorteAvatar = obterImagemRotacionadaAvatar();
+        zoomAtualRecorteAvatar = 1;
+        zoomRecorteAvatar.value = "1";
+        const tamanho = canvasRecorteAvatar.width;
+        const escala = Math.max(tamanho / imagemRecorteAvatar.width, tamanho / imagemRecorteAvatar.height);
+        deslocamentoXRecorteAvatar = (tamanho - imagemRecorteAvatar.width * escala) / 2;
+        deslocamentoYRecorteAvatar = (tamanho - imagemRecorteAvatar.height * escala) / 2;
+        desenharRecorteAvatar();
+    });
+}
+
+if (botaoVoltarRecorteAvatar) {
+    botaoVoltarRecorteAvatar.addEventListener("click", function() {
+        fecharEditorRecorteAvatar();
+        uploadFoto.value = "";
+        uploadFoto.click();
+    });
+}
+
+if (botaoSalvarRecorteAvatar) {
+    botaoSalvarRecorteAvatar.addEventListener("click", async function() {
+        if (!supabaseClient || !imagemRecorteAvatar) return;
+
+        this.disabled = true;
+        botaoAlterarAvatar.disabled = true;
+        if (botaoVoltarRecorteAvatar) botaoVoltarRecorteAvatar.disabled = true;
+        if (botaoGirarRecorteAvatar) botaoGirarRecorteAvatar.disabled = true;
+        mensagemRecorteAvatar.textContent = "Salvando foto...";
+
+        try {
+            const { data: { user }, error: erroUsuario } = await supabaseClient.auth.getUser();
+            if (erroUsuario || !user) throw new Error("Sua sessão expirou. Entre novamente.");
+
+            const imagemRecortada = await gerarImagemRecortadaAvatar();
+            const arquivoRecortado = new File([imagemRecortada], "avatar-recortado.webp", { type: "image/webp" });
+            const caminho = await salvarAvatarNaNuvem(arquivoRecortado, user);
+
+            localStorage.setItem("avatarPath:" + user.id, caminho);
+            mostrarFotoPerfil(obterUrlPublicaAvatar(caminho));
+            localStorage.removeItem("fotoPerfil");
+
+            fecharEditorRecorteAvatar();
+            uploadFoto.value = "";
+            alert("Foto de perfil salva na sua conta.");
+        } catch (erro) {
+            console.error("Erro ao salvar foto de perfil:", erro);
+            mensagemRecorteAvatar.textContent = erro.message || "Não foi possível salvar a foto.";
+        } finally {
+            this.disabled = false;
+            botaoAlterarAvatar.disabled = false;
+            if (botaoVoltarRecorteAvatar) botaoVoltarRecorteAvatar.disabled = false;
+            if (botaoGirarRecorteAvatar) botaoGirarRecorteAvatar.disabled = false;
+        }
+    });
+}
+
+if (botaoAlterarAvatar && uploadFoto) {
+    botaoAlterarAvatar.addEventListener("click", function() {
+        uploadFoto.click();
+    });
+}
+
 
 
 if (botaoAlterarAvatar && uploadFoto) {
