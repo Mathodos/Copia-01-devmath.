@@ -9926,7 +9926,7 @@ body.pagina-perfil-publico .botao-compartilhar-perfil[hidden] {
 
 body.pagina-perfil-publico .botao-compartilhar-perfil {
     position: absolute !important;
-    top: 66px !important;
+    top: 16px !important;
     right: 16px !important;
     left: auto !important;
     z-index: 5 !important;
