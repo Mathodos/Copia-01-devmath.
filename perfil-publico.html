@@ -41,9 +41,6 @@
 
         <div id="bannerPerfilPublico" class="perfil-banner-area" aria-hidden="true" hidden></div>
 
-        <button id="botaoFavoritoPerfil" class="botao-favorito-perfil" type="button" aria-label="Adicionar aos favoritos" title="Adicionar aos favoritos" hidden>
-            <i data-lucide="star"></i>
-        </button>
         <button id="botaoCompartilharPerfil" class="botao-compartilhar-perfil" type="button" aria-label="Compartilhar perfil" title="Compartilhar perfil" hidden>
             <i data-lucide="share-2"></i>
         </button>
@@ -397,90 +394,6 @@ async function carregarEstadoAmizadeAtual() {
         await configurarBotaoAmizade(perfil.id);
     }
 }
-
-function atualizarBotaoFavorito(favoritado) {
-    const botao = document.getElementById("botaoFavoritoPerfil");
-    if (!botao) return;
-
-    botao.dataset.favoritado = String(favoritado);
-    botao.classList.toggle("favoritado", favoritado);
-    botao.setAttribute(
-        "aria-label",
-        favoritado ? "Remover dos favoritos" : "Adicionar aos favoritos"
-    );
-    botao.title = favoritado ? "Remover dos favoritos" : "Adicionar aos favoritos";
-    botao.innerHTML = '<i data-lucide="star"></i>';
-    botao.disabled = false;
-
-    if (window.lucide) lucide.createIcons();
-}
-
-async function configurarFavoritoPerfil(idPerfil, idUsuarioAtual, ehProprioPerfil) {
-    const botao = document.getElementById("botaoFavoritoPerfil");
-    const status = document.getElementById("statusPerfilPublico");
-    if (!botao) return;
-
-    if (!idUsuarioAtual || ehProprioPerfil) {
-        botao.hidden = true;
-        return;
-    }
-
-    botao.hidden = false;
-    botao.disabled = true;
-
-    try {
-        const { data, error } = await supabaseClient
-            .from("profile_favorites")
-            .select("profile_id")
-            .eq("user_id", idUsuarioAtual)
-            .eq("profile_id", idPerfil)
-            .maybeSingle();
-
-        if (error) throw error;
-
-        atualizarBotaoFavorito(Boolean(data));
-
-        botao.onclick = async function() {
-            if (botao.disabled) return;
-            botao.disabled = true;
-            const jaFavoritado = botao.dataset.favoritado === "true";
-
-            try {
-                let resultado;
-
-                if (jaFavoritado) {
-                    resultado = await supabaseClient
-                        .from("profile_favorites")
-                        .delete()
-                        .eq("user_id", idUsuarioAtual)
-                        .eq("profile_id", idPerfil);
-                } else {
-                    resultado = await supabaseClient
-                        .from("profile_favorites")
-                        .insert({
-                            user_id: idUsuarioAtual,
-                            profile_id: idPerfil
-                        });
-                }
-
-                if (resultado.error) throw resultado.error;
-                atualizarBotaoFavorito(!jaFavoritado);
-                status.textContent = jaFavoritado
-                    ? "Perfil removido dos favoritos."
-                    : "Perfil salvo nos favoritos.";
-            } catch (erro) {
-                console.error("Erro ao atualizar favorito:", erro);
-                status.textContent = "Não foi possível atualizar os favoritos. Tente novamente.";
-                botao.disabled = false;
-            }
-        };
-    } catch (erro) {
-        console.error("Erro ao carregar favorito:", erro);
-        botao.hidden = true;
-        status.textContent = "Não foi possível carregar os favoritos.";
-    }
-}
-
 
 async function executarAcaoAdministrativaPerfil(action, extras = {}) {
     const { data, error } = await supabaseClient.functions.invoke("account-admin", {
@@ -1377,7 +1290,6 @@ async function carregarPerfilPublico() {
             atualizarTrofeusPerfilPublico(nomeUsuario);
         }, 30000);
 
-        await configurarFavoritoPerfil(perfil.id, sessaoAtual?.user?.id, ehProprioPerfil);
         await configurarPainelAdministrativoPerfil(ehProprioPerfil, sessaoAtual?.user?.id);
 
         if (parametros.get("abrirAdmin") === "1") {
