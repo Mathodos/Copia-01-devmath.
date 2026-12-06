@@ -3885,23 +3885,6 @@ body.pagina-perfil-publico .card-perfil.identidade {
     color: #1596a8 !important;
 }
 
-.modo-escuro .botao-favorito-perfil {
-    background: #1d3b6d;
-    border-color: #365781;
-    color: #e2e8f0;
-}
-
-.modo-escuro .botao-favorito-perfil:hover {
-    background: #29456f;
-    color: #FFD54F;
-}
-
-.modo-escuro .botao-favorito-perfil.favoritado {
-    background: #493b1b;
-    border-color: #8a6a22;
-    color: #FFD54F;
-}
-
 .modo-escuro .nivel-perfil-publico {
     color: #FFD54F !important;
 }
