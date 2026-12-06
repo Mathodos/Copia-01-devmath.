@@ -16,7 +16,7 @@
         }
     </style>
     <title>Perfil público - Matemática Avante</title>
-    <link rel="stylesheet" href="css/style.css?v=20261206-share-header-clean-1">
+    <link rel="stylesheet" href="css/style.css?v=20261206-share-card-bg-1">
     <script src="https://unpkg.com/lucide@1.88.0"></script>
     <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.120.0"></script>
     <link rel="manifest" href="manifest.webmanifest">
@@ -1174,6 +1174,32 @@ async function carregarPerfilPublico() {
             }
         } catch (erroBanner) {
             console.warn("Não foi possível carregar o banner público:", erroBanner);
+        }
+
+        try {
+            const { data: caminhoShareCard, error: erroShareCard } = await supabaseClient.rpc(
+                "get_public_profile_share_card",
+                { p_username: perfil.username }
+            );
+            if (erroShareCard) throw erroShareCard;
+
+            const painelCompartilhar = document.getElementById("painelCompartilharPerfil");
+            const conteudoPainelCompartilhar = painelCompartilhar?.querySelector(
+                ".conteudo-painel-compartilhar-perfil"
+            );
+
+            if (conteudoPainelCompartilhar && caminhoShareCard) {
+                const { data: imagemShareCard } = supabaseClient.storage
+                    .from("share-cards")
+                    .getPublicUrl(caminhoShareCard);
+
+                conteudoPainelCompartilhar.style.backgroundImage =
+                    'linear-gradient(rgba(8, 18, 35, .30), rgba(8, 18, 35, .30)), url("' +
+                    imagemShareCard.publicUrl + '")';
+                conteudoPainelCompartilhar.classList.add("com-imagem-share-card");
+            }
+        } catch (erroShareCard) {
+            console.warn("Não foi possível carregar o fundo do Share Card:", erroShareCard);
         }
 
         try {
