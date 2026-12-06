@@ -222,7 +222,7 @@
             mostrarStatusPesquisa("Procurando usuários...");
 
             try {
-                await carregarFavoritosUsuario();
+                await carregarContextoUsuario();
 
                 const [respostaPerfis, respostaContagem, respostaSessao] = await Promise.all([
                     supabaseClient.rpc("search_public_profiles", { p_query: termo }),
@@ -310,9 +310,7 @@
     let recarregandoConversas = false;
     let recargaPendente = false;
     const itensPorConversa = new Map();
-    let perfisFavoritos = new Set();
-
-    async function carregarFavoritosUsuario() {
+    async function carregarContextoUsuario() {
         try {
             const { data: sessao, error: erroSessao } = await supabaseClient.auth.getUser();
             if (erroSessao) throw erroSessao;
@@ -331,16 +329,8 @@
             if (erroPerfilAtual) throw erroPerfilAtual;
             tipoUsuarioAtual = perfilAtual?.tipo_usuario || null;
 
-            const { data, error } = await supabaseClient
-                .from("profile_favorites")
-                .select("profile_id")
-                .eq("user_id", usuarioAtualId);
-
-            if (error) throw error;
-            perfisFavoritos = new Set((data || []).map(item => item.profile_id));
         } catch (erro) {
-            console.error("Erro ao carregar perfis favoritos:", erro);
-            perfisFavoritos = new Set();
+            console.error("Erro ao carregar contexto do usuário:", erro);
         }
     }
 
@@ -362,17 +352,6 @@
             ? "DEV principal"
             : "DEV";
         nome.appendChild(verificado);
-    }
-
-    function adicionarEstrelaFavorito(nome, perfilId) {
-        if (!perfisFavoritos.has(perfilId)) return;
-
-        const estrela = document.createElement("span");
-        estrela.className = "chat-favorito-estrela";
-        estrela.textContent = "★";
-        estrela.setAttribute("aria-label", "Perfil favorito");
-        estrela.title = "Perfil favorito";
-        nome.appendChild(estrela);
     }
 
     function abrirConversa(contato) {
@@ -420,7 +399,6 @@
         const nome = document.createElement("strong");
         nome.textContent = contato.display_name || "Usuário";
         adicionarVerificadoDev(nome, { id: contato.contact_id, tipo_usuario: contato.tipo_usuario });
-        adicionarEstrelaFavorito(nome, contato.contact_id);
         const username = document.createElement("small");
         username.textContent = "@" + contato.username;
         const ultimaMensagem = document.createElement("small");
@@ -734,7 +712,6 @@
         const nome = document.createElement("strong");
         nome.textContent = contato.display_name || "Usuário";
         adicionarVerificadoDev(nome, { id: contato.contact_id, tipo_usuario: contato.tipo_usuario });
-        if (tipo === "friend") adicionarEstrelaFavorito(nome, contato.contact_id);
         const username = document.createElement("span");
         username.textContent = "@" + contato.username;
         dados.append(nome, username);
@@ -1019,14 +996,14 @@
         if (listaSolicitacoes) estadoPainel(listaSolicitacoes, "loader-circle", "Carregando solicitações...");
 
         try {
-            // Favoritos/perfil e contatos não dependem um do outro.
+            // O contexto do usuário e os contatos são carregados em paralelo.
             const [resultadoContatos] = await Promise.all([
                 (async function() {
                     const { data, error } = await supabaseClient.rpc("get_chat_contacts");
                     if (error) throw error;
                     return data || [];
                 })(),
-                carregarFavoritosUsuario()
+                carregarContextoUsuario()
             ]);
 
             const contatos = resultadoContatos;
