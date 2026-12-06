@@ -317,7 +317,6 @@
 
             usuarioAtualId = sessao?.user?.id || null;
             if (!usuarioAtualId) {
-                perfisFavoritos = new Set();
                 return;
             }
 
