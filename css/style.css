@@ -9354,6 +9354,59 @@ body.modo-escuro.pagina-perfil .acoes-banner-perfil button.secundario {
     color: #e2e8f0;
 }
 
+body.pagina-perfil .configuracao-cartao-compartilhamento {
+    margin-top: 20px;
+    padding-top: 16px;
+    border-top: 1px solid #dbe5f5;
+}
+
+body.pagina-perfil .configuracao-cartao-compartilhamento h3 {
+    margin: 0 0 6px;
+    color: #1e3a8a;
+    font-size: 16px;
+}
+
+body.pagina-perfil .configuracao-cartao-compartilhamento p {
+    margin: 0 0 12px;
+    color: #64748b;
+    font-size: 13px;
+    line-height: 1.45;
+}
+
+body.pagina-perfil .botao-personalizar-cartao-compartilhamento {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    min-height: 40px;
+    padding: 9px 13px;
+    border: 0;
+    border-radius: 10px;
+    background: var(--perfil-accent, #4169e1);
+    color: #fff;
+    font: inherit;
+    font-size: 13px;
+    font-weight: 700;
+    cursor: pointer;
+}
+
+body.pagina-perfil .botao-personalizar-cartao-compartilhamento svg {
+    width: 17px;
+    height: 17px;
+}
+
+body.modo-escuro.pagina-perfil .configuracao-cartao-compartilhamento {
+    border-top-color: #3b5b85;
+}
+
+body.modo-escuro.pagina-perfil .configuracao-cartao-compartilhamento h3 {
+    color: #fff;
+}
+
+body.modo-escuro.pagina-perfil .configuracao-cartao-compartilhamento p {
+    color: #dbeafe;
+}
+
 
 /* Molduras metálicas iniciais do avatar: 4px, o dobro da borda dourada atual. */
 body.pagina-perfil .avatar-area[data-moldura-perfil],
