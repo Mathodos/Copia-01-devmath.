@@ -16,7 +16,7 @@
         }
     </style>
     <title>Perfil público - Matemática Avante</title>
-    <link rel="stylesheet" href="css/style.css?v=20261206-no-favorites-2">
+    <link rel="stylesheet" href="css/style.css?v=20261206-share-header-1">
     <script src="https://unpkg.com/lucide@1.88.0"></script>
     <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.120.0"></script>
     <link rel="manifest" href="manifest.webmanifest">
@@ -32,7 +32,9 @@
 
     <h1>Perfil público</h1>
 
-    
+    <button id="botaoCompartilharPerfil" class="botao-compartilhar-perfil" type="button" aria-label="Compartilhar perfil" title="Compartilhar perfil" hidden>
+        <i data-lucide="share-2"></i>
+    </button>
 </header>
 
 <main class="perfil-container">
@@ -41,9 +43,6 @@
 
         <div id="bannerPerfilPublico" class="perfil-banner-area" aria-hidden="true" hidden></div>
 
-        <button id="botaoCompartilharPerfil" class="botao-compartilhar-perfil" type="button" aria-label="Compartilhar perfil" title="Compartilhar perfil" hidden>
-            <i data-lucide="share-2"></i>
-        </button>
         <button id="botaoInformacaoAdminPerfil" class="botao-informacao-admin-perfil" type="button" aria-label="Informações administrativas" title="Informações administrativas" hidden>
             <i data-lucide="info"></i>
         </button>
