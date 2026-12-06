@@ -10171,3 +10171,26 @@ body.pagina-perfil-publico .qr-perfil-publico canvas {
     max-width: 100%;
     image-rendering: pixelated;
 }
+
+
+/* Fundo personalizado do Share Card: os dois cards internos permanecem independentes. */
+body.pagina-perfil-publico .conteudo-painel-compartilhar-perfil.com-imagem-share-card {
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+}
+
+body.pagina-perfil-publico .conteudo-painel-compartilhar-perfil.com-imagem-share-card .cabecalho-painel-compartilhar-perfil h2 {
+    color: #fff;
+    text-shadow: 0 2px 8px rgba(0, 0, 0, .8);
+}
+
+body.pagina-perfil-publico .conteudo-painel-compartilhar-perfil.com-imagem-share-card .cabecalho-painel-compartilhar-perfil > button {
+    background: rgba(255, 255, 255, .92);
+    color: #172033;
+}
+
+body.pagina-perfil-publico .conteudo-painel-compartilhar-perfil.com-imagem-share-card .status-compartilhar-perfil {
+    color: #fff;
+    text-shadow: 0 1px 5px rgba(0, 0, 0, .9);
+}
