@@ -10229,19 +10229,13 @@ body.pagina-perfil-publico .conteudo-painel-compartilhar-perfil.com-imagem-share
 }
 .cabecalho-recorte-avatar {
     display: grid;
-    grid-template-columns: minmax(0, 1fr) 42px minmax(0, 1fr);
+    grid-template-columns: repeat(3, minmax(0, 1fr));
     align-items: center;
     gap: 10px;
     margin-bottom: 14px;
 }
-.cabecalho-recorte-avatar > button:first-child {
-    justify-self: start;
-}
-.cabecalho-recorte-avatar > button:nth-child(2) {
+.cabecalho-recorte-avatar > button {
     justify-self: center;
-}
-.cabecalho-recorte-avatar > button:last-child {
-    justify-self: end;
 }
 .cabecalho-recorte-avatar h2 {
     flex: 1;
@@ -10338,7 +10332,7 @@ body.modo-escuro .cabecalho-recorte-avatar button:not(.botao-salvar-recorte-avat
 body.modal-recorte-avatar-aberto { overflow: hidden; }
 @media (max-width: 420px) {
     .conteudo-modal-recorte-avatar { padding: 14px; }
-    .cabecalho-recorte-avatar { grid-template-columns: minmax(0, 1fr) 38px minmax(0, 1fr); gap: 6px; }
+    .cabecalho-recorte-avatar { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 6px; }
     .cabecalho-recorte-avatar button { flex-basis: 38px; width: 38px; height: 38px; }
     .cabecalho-recorte-avatar .botao-salvar-recorte-avatar { padding: 0 9px; }
 }
