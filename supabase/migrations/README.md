@@ -2,7 +2,7 @@
 
 ## Estado em 2026-12-06
 
-O projeto Supabase `yeinyqmpofdlpskvqqlz` informa **125 migrations aplicadas**, da primeira versão `20261121185527` até `20261206001857` (`add_mythic_blood_profile_frame`).
+O projeto Supabase `yeinyqmpofdlpskvqqlz` informa **126 migrations aplicadas**, da primeira versão `20261121185527` até `20261206174151` (`revoke_public_execute_on_verified_study_day_helpers`).
 
 > **Importante:** este arquivo é um inventário do histórico retornado pelo Supabase, não contém os SQLs originais e não é um conjunto de migrations executáveis. Os arquivos SQL históricos não estavam presentes no repositório quando este inventário foi criado. Não recrie migrations antigas apenas a partir dos nomes, nem execute novamente DDL histórico sobre produção.
 
@@ -133,6 +133,7 @@ O projeto Supabase `yeinyqmpofdlpskvqqlz` informa **125 migrations aplicadas**, 
 - `20261205221016` `fix_premium_notification_trigger_type`
 - `20261205235532` `20261205230000_add_celestial_profile_frame`
 - `20261206001857` `add_mythic_blood_profile_frame`
+- `20261206174151` `revoke_public_execute_on_verified_study_day_helpers`
 
 ## Procedimento obrigatório para novas alterações
 
