@@ -44,6 +44,9 @@
         <button id="botaoFavoritoPerfil" class="botao-favorito-perfil" type="button" aria-label="Adicionar aos favoritos" title="Adicionar aos favoritos" hidden>
             <i data-lucide="star"></i>
         </button>
+        <button id="botaoCompartilharPerfil" class="botao-compartilhar-perfil" type="button" aria-label="Compartilhar perfil" title="Compartilhar perfil" hidden>
+            <i data-lucide="share-2"></i>
+        </button>
         <button id="botaoInformacaoAdminPerfil" class="botao-informacao-admin-perfil" type="button" aria-label="Informações administrativas" title="Informações administrativas" hidden>
             <i data-lucide="info"></i>
         </button>
@@ -204,6 +207,25 @@
     </div>
 
 </main>
+
+<div id="painelCompartilharPerfil" class="painel-compartilhar-perfil" hidden>
+    <section class="conteudo-painel-compartilhar-perfil" role="dialog" aria-modal="true" aria-labelledby="tituloCompartilharPerfil">
+        <div class="cabecalho-painel-compartilhar-perfil">
+            <h2 id="tituloCompartilharPerfil">Compartilhar perfil</h2>
+            <button id="fecharPainelCompartilharPerfil" type="button" aria-label="Fechar painel">
+                <i data-lucide="x"></i>
+            </button>
+        </div>
+        <div class="card-compartilhar-destaque" aria-label="Espaço reservado para conteúdo futuro"></div>
+        <div class="card-link-compartilhar-perfil">
+            <span id="linkCompartilharPerfil" class="texto-link-compartilhar-perfil"></span>
+            <button id="copiarLinkPerfilPublico" type="button" aria-label="Copiar link do perfil" title="Copiar link">
+                <i data-lucide="copy"></i>
+            </button>
+        </div>
+        <p id="statusCompartilharPerfil" class="status-compartilhar-perfil" role="status" aria-live="polite"></p>
+    </section>
+</div>
 
 <script src="js/script.js?v=20261205-celestial-frame1"></script>
     <script src="js/notificacoes-push.js"></script>
@@ -1283,6 +1305,8 @@ async function carregarPerfilPublico() {
             await configurarBotaoAmizade(perfil.id);
         }
         username.textContent = "@" + perfil.username;
+        const botaoCompartilharPerfil = document.getElementById("botaoCompartilharPerfil");
+        if (botaoCompartilharPerfil) botaoCompartilharPerfil.hidden = false;
         tipo.textContent =
             perfil.tipo_usuario === "professor"
                 ? "Professor"
@@ -1388,6 +1412,81 @@ async function carregarPerfilPublico() {
     }
 
 }
+
+(function configurarCompartilhamentoPerfil() {
+    const botaoAbrir = document.getElementById("botaoCompartilharPerfil");
+    const painel = document.getElementById("painelCompartilharPerfil");
+    const botaoFechar = document.getElementById("fecharPainelCompartilharPerfil");
+    const botaoCopiar = document.getElementById("copiarLinkPerfilPublico");
+    const elementoLink = document.getElementById("linkCompartilharPerfil");
+    const status = document.getElementById("statusCompartilharPerfil");
+
+    if (!botaoAbrir || !painel || !botaoFechar || !botaoCopiar || !elementoLink || !status) return;
+
+    function fecharPainel() {
+        painel.hidden = true;
+        status.textContent = "";
+    }
+
+    function obterLinkPerfil() {
+        const username = perfilPublicoAtual?.username;
+        if (!username) return "";
+        return window.location.origin + window.location.pathname +
+            "?usuario=" + encodeURIComponent(username);
+    }
+
+    botaoAbrir.addEventListener("click", function() {
+        const link = obterLinkPerfil();
+        if (!link) return;
+        elementoLink.textContent = link;
+        elementoLink.title = link;
+        status.textContent = "";
+        painel.hidden = false;
+        if (window.lucide) window.lucide.createIcons();
+    });
+
+    botaoFechar.addEventListener("click", fecharPainel);
+
+    painel.addEventListener("click", function(evento) {
+        if (evento.target === painel) fecharPainel();
+    });
+
+    document.addEventListener("keydown", function(evento) {
+        if (evento.key === "Escape" && !painel.hidden) fecharPainel();
+    });
+
+    botaoCopiar.addEventListener("click", async function() {
+        const link = obterLinkPerfil();
+        if (!link) return;
+
+        botaoCopiar.disabled = true;
+        status.textContent = "Copiando link...";
+
+        try {
+            if (navigator.clipboard && window.isSecureContext) {
+                await navigator.clipboard.writeText(link);
+            } else {
+                const campoTemporario = document.createElement("textarea");
+                campoTemporario.value = link;
+                campoTemporario.setAttribute("readonly", "");
+                campoTemporario.style.position = "fixed";
+                campoTemporario.style.opacity = "0";
+                document.body.appendChild(campoTemporario);
+                campoTemporario.select();
+                const copiado = document.execCommand("copy");
+                campoTemporario.remove();
+                if (!copiado) throw new Error("O navegador não permitiu copiar o link.");
+            }
+
+            status.textContent = "Link copiado!";
+        } catch (erro) {
+            console.error("Não foi possível copiar o link do perfil:", erro);
+            status.textContent = "Não foi possível copiar. Selecione e copie o link manualmente.";
+        } finally {
+            botaoCopiar.disabled = false;
+        }
+    });
+})();
 
 carregarPerfilPublico();
 
