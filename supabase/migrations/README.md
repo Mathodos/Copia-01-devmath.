@@ -2,7 +2,7 @@
 
 ## Estado em 2026-12-06
 
-O projeto Supabase `yeinyqmpofdlpskvqqlz` informa **129 migrations aplicadas**, da primeira versão `20261121185527` até `20261206222254` (`add_profile_share_card_customization`).
+O projeto Supabase `yeinyqmpofdlpskvqqlz` informa **130 migrations aplicadas**, da primeira versão `20261121185527` até `20261206233200` (`add_public_profile_premium_badge`).
 
 > **Importante:** este arquivo é um inventário do histórico retornado pelo Supabase, não contém os SQLs originais e não é um conjunto de migrations executáveis. Os arquivos SQL históricos não estavam presentes no repositório quando este inventário foi criado. Não recrie migrations antigas apenas a partir dos nomes, nem execute novamente DDL histórico sobre produção.
 
@@ -137,6 +137,7 @@ O projeto Supabase `yeinyqmpofdlpskvqqlz` informa **129 migrations aplicadas**, 
 - `20261206174257` `revoke_default_public_execute_in_private_schema`
 - `20261206174329` `revoke_default_public_execute_for_postgres_functions`
 - `20261206222254` `add_profile_share_card_customization`
+- `20261206233200` `add_public_profile_premium_badge`
 
 ## Procedimento obrigatório para novas alterações
 
