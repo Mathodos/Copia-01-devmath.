@@ -2,7 +2,7 @@
 
 ## Estado em 2026-12-06
 
-O projeto Supabase `yeinyqmpofdlpskvqqlz` informa **132 migrations aplicadas**, da primeira versão `20261121185527` até `20261207014500` (`add_sky_and_pink_profile_themes`).
+O projeto Supabase `yeinyqmpofdlpskvqqlz` informa **132 migrations aplicadas**, da primeira versão `20261121185527` até `20261207013416` (`add_sky_and_pink_profile_themes`).
 
 > **Importante:** este arquivo é um inventário do histórico retornado pelo Supabase, não contém os SQLs originais e não é um conjunto de migrations executáveis. Os arquivos SQL históricos não estavam presentes no repositório quando este inventário foi criado. Não recrie migrations antigas apenas a partir dos nomes, nem execute novamente DDL histórico sobre produção.
 
@@ -139,7 +139,7 @@ O projeto Supabase `yeinyqmpofdlpskvqqlz` informa **132 migrations aplicadas**, 
 - `20261206222254` `add_profile_share_card_customization`
 - `20261206233207` `add_public_profile_premium_badge`
 - `20261207013006` `add_purple_profile_theme`
-- `20261207014500` `add_sky_and_pink_profile_themes`
+- `20261207013416` `add_sky_and_pink_profile_themes`
 
 ## Procedimento obrigatório para novas alterações
 
