@@ -10457,3 +10457,54 @@ body.modo-escuro.pagina-perfil-publico[data-accent-color="yellow"] .acoes-modal-
     background: #FFD600;
     color: #5C4500;
 }
+
+
+/* Correções de contraste e cabeçalho para o tema amarelo no modo escuro. */
+body.pagina-perfil[data-accent-color="yellow"] header,
+body.pagina-perfil-publico[data-accent-color="yellow"] header {
+    background: #FFB300 !important;
+    color: #5C3500;
+}
+
+body.pagina-perfil[data-accent-color="yellow"] header a,
+body.pagina-perfil[data-accent-color="yellow"] header button,
+body.pagina-perfil-publico[data-accent-color="yellow"] header a,
+body.pagina-perfil-publico[data-accent-color="yellow"] header button {
+    color: #5C3500;
+}
+
+body.modo-escuro.pagina-perfil[data-accent-color="yellow"] .identidade,
+body.modo-escuro.pagina-perfil[data-accent-color="yellow"] .progresso,
+body.modo-escuro.pagina-perfil[data-accent-color="yellow"] .evolucao,
+body.modo-escuro.pagina-perfil-publico[data-accent-color="yellow"] .identidade {
+    color: #5C4500;
+}
+
+body.modo-escuro.pagina-perfil[data-accent-color="yellow"] .identidade h3,
+body.modo-escuro.pagina-perfil[data-accent-color="yellow"] .identidade p,
+body.modo-escuro.pagina-perfil[data-accent-color="yellow"] .identidade #tipoUsuario,
+body.modo-escuro.pagina-perfil[data-accent-color="yellow"] #nivelResumo,
+body.modo-escuro.pagina-perfil[data-accent-color="yellow"] #proximoNivelPerfil,
+body.modo-escuro.pagina-perfil[data-accent-color="yellow"] #ultimaAtividade,
+body.modo-escuro.pagina-perfil[data-accent-color="yellow"] #questoesRespondidasPerfil,
+body.modo-escuro.pagina-perfil[data-accent-color="yellow"] #evolucaoGeralPerfil,
+body.modo-escuro.pagina-perfil[data-accent-color="yellow"] #xpAcumuladoPerfil,
+body.modo-escuro.pagina-perfil[data-accent-color="yellow"] #seloConta:not(.selo-premium-ativo) {
+    color: #5C4500 !important;
+}
+
+body.modo-escuro.pagina-perfil[data-accent-color="yellow"] .identidade .selo-dev-nome,
+body.modo-escuro.pagina-perfil-publico[data-accent-color="yellow"] .selo-perfil-publico.selo-dev-nome {
+    color: #754600 !important;
+    text-shadow: none;
+}
+
+body.modo-escuro.pagina-perfil-publico[data-accent-color="yellow"] .nivel-perfil-publico {
+    color: #754600 !important;
+}
+
+body.modo-escuro.pagina-perfil-publico[data-accent-color="yellow"] .identidade h3,
+body.modo-escuro.pagina-perfil-publico[data-accent-color="yellow"] .identidade p:not(.selo-perfil-publico):not(.nivel-perfil-publico):not(.item-titulo-conquistado),
+body.modo-escuro.pagina-perfil-publico[data-accent-color="yellow"] .username-perfil {
+    color: #5C4500;
+}
