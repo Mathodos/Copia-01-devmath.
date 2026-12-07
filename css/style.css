@@ -8885,14 +8885,14 @@ body.pagina-perfil-publico[data-accent-color="yellow"] {
 
 body.pagina-perfil[data-accent-color="orange"],
 body.pagina-perfil-publico[data-accent-color="orange"] {
-    --perfil-accent-strong: #e65300;
-    --perfil-accent: #ff6d00;
-    --perfil-accent-hover: #ed5f00;
-    --perfil-accent-soft: #fff2e8;
-    --perfil-accent-border: #ffc08a;
-    --perfil-surface-dark: #71370c;
-    --perfil-surface-deep: #592b09;
-    --perfil-accent-muted: #ffe0c2;
+    --perfil-accent-strong: #f97316;
+    --perfil-accent: #ff8a00;
+    --perfil-accent-hover: #ea580c;
+    --perfil-accent-soft: #fff4e6;
+    --perfil-accent-border: #fdba74;
+    --perfil-surface-dark: #9a3412;
+    --perfil-surface-deep: #7c2d12;
+    --perfil-accent-muted: #fed7aa;
 }
 
 body.pagina-perfil[data-accent-color="graphite"],
@@ -9191,7 +9191,7 @@ body.pagina-perfil .amostra-cor-tema.azul { background: #4169e1; }
 body.pagina-perfil .amostra-cor-tema.vermelho { background: #ff1744; }
 body.pagina-perfil .amostra-cor-tema.verde { background: #00c853; }
 body.pagina-perfil .amostra-cor-tema.amarelo { background: #ffd600; }
-body.pagina-perfil .amostra-cor-tema.laranja { background: #ff6d00; }
+body.pagina-perfil .amostra-cor-tema.laranja { background: #ff8a00; }
 body.pagina-perfil .amostra-cor-tema.grafite { background: #64748b; }
 body.pagina-perfil .amostra-cor-tema.roxo { background: #8b5cf6; }
 body.pagina-perfil .amostra-cor-tema.azul-celeste { background: #38bdf8; }
@@ -9257,7 +9257,7 @@ body.pagina-perfil-publico[data-accent-color="yellow"] {
 }
 body.pagina-perfil[data-accent-color="orange"],
 body.pagina-perfil-publico[data-accent-color="orange"] {
-    --perfil-page-dark: #51270d;
+    --perfil-page-dark: #431407;
 }
 body.pagina-perfil[data-accent-color="graphite"],
 body.pagina-perfil-publico[data-accent-color="graphite"] {
