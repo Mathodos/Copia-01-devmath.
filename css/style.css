@@ -10420,7 +10420,7 @@ body.pagina-perfil .cabecalho-recorte-avatar button:hover {
     border-color: var(--perfil-accent-hover, #294ec5);
 }
 
-/* Identidade visual do tema amarelo: superfícies claras, texto carvão e detalhes amarelo-alaranjados. */
+/* Identidade visual do tema amarelo: textos claros e destaques em amarelo suave, seguindo os temas azul celeste e rosa. */
 body.pagina-perfil[data-accent-color="yellow"] header,
 body.pagina-perfil-publico[data-accent-color="yellow"] header {
     background: #FFD600 !important;
@@ -10435,33 +10435,39 @@ body.pagina-perfil-publico[data-accent-color="yellow"] header button { color: #5
 body.modo-escuro.pagina-perfil[data-accent-color="yellow"] .card-perfil,
 body.modo-escuro.pagina-perfil-publico[data-accent-color="yellow"] .card-perfil {
     background: #EE9F00;
-    color: #5C3900;
+    color: #fff;
     border-color: #FFCA45;
     box-shadow: 0 8px 22px rgba(0, 0, 0, .16), 0 0 0 1px rgba(255, 196, 0, .18);
 }
 body.modo-escuro.pagina-perfil[data-accent-color="yellow"] .card-perfil h2,
+body.modo-escuro.pagina-perfil[data-accent-color="yellow"] .progresso span,
+body.modo-escuro.pagina-perfil[data-accent-color="yellow"] .evolucao span,
+body.modo-escuro.pagina-perfil-publico[data-accent-color="yellow"] .card-perfil h2,
+body.modo-escuro.pagina-perfil-publico[data-accent-color="yellow"] .plano-professor-publico h3,
+body.modo-escuro.pagina-perfil-publico[data-accent-color="yellow"] .plano-professor-publico-preco,
+body.modo-escuro.pagina-perfil-publico[data-accent-color="yellow"] .planos-professor-publicos-cabecalho h2,
+body.modo-escuro.pagina-perfil-publico[data-accent-color="yellow"] .cabecalho-modal-contratacao-professor h2,
+body.modo-escuro.pagina-perfil-publico[data-accent-color="yellow"] .resumo-plano-contratacao strong,
+body.modo-escuro.pagina-perfil-publico[data-accent-color="yellow"] .termos-contratacao-bloco h3 {
+    color: #FFF0C2;
+}
 body.modo-escuro.pagina-perfil[data-accent-color="yellow"] .identidade,
 body.modo-escuro.pagina-perfil[data-accent-color="yellow"] .identidade h3,
 body.modo-escuro.pagina-perfil[data-accent-color="yellow"] .identidade p,
 body.modo-escuro.pagina-perfil[data-accent-color="yellow"] .progresso,
 body.modo-escuro.pagina-perfil[data-accent-color="yellow"] .progresso p,
-body.modo-escuro.pagina-perfil[data-accent-color="yellow"] .progresso span,
 body.modo-escuro.pagina-perfil[data-accent-color="yellow"] .evolucao,
 body.modo-escuro.pagina-perfil[data-accent-color="yellow"] .evolucao p,
-body.modo-escuro.pagina-perfil[data-accent-color="yellow"] .evolucao span,
-body.modo-escuro.pagina-perfil-publico[data-accent-color="yellow"] .card-perfil h2,
 body.modo-escuro.pagina-perfil-publico[data-accent-color="yellow"] .identidade,
 body.modo-escuro.pagina-perfil-publico[data-accent-color="yellow"] .identidade h3,
 body.modo-escuro.pagina-perfil-publico[data-accent-color="yellow"] .identidade p:not(.selo-perfil-publico):not(.nivel-perfil-publico):not(.item-titulo-conquistado),
-body.modo-escuro.pagina-perfil-publico[data-accent-color="yellow"] .username-perfil,
-body.modo-escuro.pagina-perfil-publico[data-accent-color="yellow"] .plano-professor-publico h3,
-body.modo-escuro.pagina-perfil-publico[data-accent-color="yellow"] .plano-professor-publico-preco,
-body.modo-escuro.pagina-perfil-publico[data-accent-color="yellow"] .planos-professor-publicos-cabecalho h2 { color: #5C3900; }
-
+body.modo-escuro.pagina-perfil-publico[data-accent-color="yellow"] .username-perfil {
+    color: #fff;
+}
 body.modo-escuro.pagina-perfil[data-accent-color="yellow"] .identidade .selo-dev-nome,
 body.modo-escuro.pagina-perfil-publico[data-accent-color="yellow"] .selo-perfil-publico.selo-dev-nome,
 body.modo-escuro.pagina-perfil-publico[data-accent-color="yellow"] .nivel-perfil-publico {
-    color: #5C3900 !important;
+    color: #FFF0C2 !important;
     text-shadow: none;
 }
 body.modo-escuro.pagina-perfil[data-accent-color="yellow"] #nivelResumo,
@@ -10469,8 +10475,9 @@ body.modo-escuro.pagina-perfil[data-accent-color="yellow"] #proximoNivelPerfil,
 body.modo-escuro.pagina-perfil[data-accent-color="yellow"] #ultimaAtividade,
 body.modo-escuro.pagina-perfil[data-accent-color="yellow"] #questoesRespondidasPerfil,
 body.modo-escuro.pagina-perfil[data-accent-color="yellow"] #evolucaoGeralPerfil,
-body.modo-escuro.pagina-perfil[data-accent-color="yellow"] #xpAcumuladoPerfil,
-body.modo-escuro.pagina-perfil[data-accent-color="yellow"] #seloConta:not(.selo-premium-ativo) { color: #5C3900 !important; }
+body.modo-escuro.pagina-perfil[data-accent-color="yellow"] #xpAcumuladoPerfil {
+    color: #fff !important;
+}
 
 body.modo-escuro.pagina-perfil[data-accent-color="yellow"] .configuracoes button:not(.nivel-premium),
 body.modo-escuro.pagina-perfil-publico[data-accent-color="yellow"] .botao-assinar-plano-professor,
