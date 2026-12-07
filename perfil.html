@@ -11,7 +11,7 @@
 <title>Perfil - Matemática Avante</title>
 
 
-<link rel="stylesheet" href="css/style.css?v=20261207-orange-palette-1">
+<link rel="stylesheet" href="css/style.css?v=20261207-yellow-vivid-1">
 
 
 <script src="https://unpkg.com/lucide@1.88.0"></script>
@@ -142,6 +142,7 @@
             <button type="button" class="opcao-tema-perfil" data-cor-tema-perfil="green" aria-pressed="false"><span class="amostra-cor-tema verde"></span><span>Verde</span></button>
             
             <button type="button" class="opcao-tema-perfil" data-cor-tema-perfil="orange" aria-pressed="false"><span class="amostra-cor-tema laranja"></span><span>Laranja</span></button>
+            <button type="button" class="opcao-tema-perfil" data-cor-tema-perfil="yellow" aria-pressed="false"><span class="amostra-cor-tema amarelo"></span><span>Amarelo</span></button>
             <button type="button" class="opcao-tema-perfil" data-cor-tema-perfil="graphite" aria-pressed="false"><span class="amostra-cor-tema grafite"></span><span>Grafite</span></button>
             <button type="button" class="opcao-tema-perfil" data-cor-tema-perfil="purple" aria-pressed="false"><span class="amostra-cor-tema roxo"></span><span>Roxo</span></button>
             <button type="button" class="opcao-tema-perfil" data-cor-tema-perfil="sky" aria-pressed="false"><span class="amostra-cor-tema azul-celeste"></span><span>Azul Celeste</span></button>
@@ -1848,7 +1849,7 @@ if (botaoSair) {
     const botoes = Array.from(modal.querySelectorAll("[data-cor-tema-perfil]"));
     const botaoFechar = document.getElementById("fecharModalTemaPerfil");
     const mensagem = document.getElementById("mensagemTemaPerfil");
-    const coresPermitidas = ["blue", "red", "green", "orange", "graphite", "purple", "sky", "pink"];
+    const coresPermitidas = ["blue", "red", "green", "orange", "yellow", "graphite", "purple", "sky", "pink"];
     const inputBanner = document.getElementById("uploadBannerPerfil");
     const botaoAdicionarBanner = document.getElementById("botaoAdicionarBannerPerfil");
     const botaoRemoverBanner = document.getElementById("botaoRemoverBannerPerfil");
