@@ -8873,14 +8873,15 @@ body.pagina-perfil-publico[data-accent-color="green"] {
 
 body.pagina-perfil[data-accent-color="yellow"],
 body.pagina-perfil-publico[data-accent-color="yellow"] {
-    --perfil-accent-strong: #f0c000;
-    --perfil-accent: #ffe000;
-    --perfil-accent-hover: #e6c900;
-    --perfil-accent-soft: #fffbe5;
-    --perfil-accent-border: #ffe66d;
-    --perfil-surface-dark: #8A6500;
-    --perfil-surface-deep: #795900;
-    --perfil-accent-muted: #fff2a6;
+    --perfil-accent-strong: #8A6500;
+    --perfil-accent: #FFEA00;
+    --perfil-accent-hover: #FFD600;
+    --perfil-accent-soft: #FFF176;
+    --perfil-accent-border: #FFC400;
+    --perfil-surface-dark: #FFD600;
+    --perfil-surface-deep: #FFF176;
+    --perfil-accent-muted: #8A6500;
+    --perfil-button-text: #5C4500;
 }
 
 body.pagina-perfil[data-accent-color="orange"],
@@ -9253,7 +9254,7 @@ body.pagina-perfil-publico[data-accent-color="green"] {
 }
 body.pagina-perfil[data-accent-color="yellow"],
 body.pagina-perfil-publico[data-accent-color="yellow"] {
-    --perfil-page-dark: #735A00;
+    --perfil-page-dark: #E6B800;
 }
 body.pagina-perfil[data-accent-color="orange"],
 body.pagina-perfil-publico[data-accent-color="orange"] {
@@ -10416,4 +10417,43 @@ body.pagina-perfil[data-accent-color="yellow"] .cabecalho-recorte-avatar button 
 body.pagina-perfil .cabecalho-recorte-avatar button:hover {
     background: var(--perfil-accent-hover, #294ec5);
     border-color: var(--perfil-accent-hover, #294ec5);
+}
+
+/* Ajustes de contraste e acabamento para o tema amarelo no modo escuro. */
+body.modo-escuro.pagina-perfil[data-accent-color="yellow"] .card-perfil,
+body.modo-escuro.pagina-perfil-publico[data-accent-color="yellow"] .card-perfil {
+    color: #5C4500;
+    box-shadow: 0 8px 22px rgba(90, 65, 0, .20), 0 0 0 1px rgba(255, 196, 0, .24);
+}
+
+body.modo-escuro.pagina-perfil[data-accent-color="yellow"] .card-perfil h2,
+body.modo-escuro.pagina-perfil[data-accent-color="yellow"] .identidade h3,
+body.modo-escuro.pagina-perfil[data-accent-color="yellow"] .identidade p,
+body.modo-escuro.pagina-perfil[data-accent-color="yellow"] .progresso p,
+body.modo-escuro.pagina-perfil[data-accent-color="yellow"] .evolucao p,
+body.modo-escuro.pagina-perfil[data-accent-color="yellow"] .progresso span,
+body.modo-escuro.pagina-perfil[data-accent-color="yellow"] .evolucao span,
+body.modo-escuro.pagina-perfil-publico[data-accent-color="yellow"] .card-perfil h2,
+body.modo-escuro.pagina-perfil-publico[data-accent-color="yellow"] .plano-professor-publico h3,
+body.modo-escuro.pagina-perfil-publico[data-accent-color="yellow"] .plano-professor-publico-preco,
+body.modo-escuro.pagina-perfil-publico[data-accent-color="yellow"] .planos-professor-publicos-cabecalho h2 {
+    color: #8A6500;
+}
+
+body.modo-escuro.pagina-perfil[data-accent-color="yellow"] .configuracoes button:not(.nivel-premium),
+body.modo-escuro.pagina-perfil-publico[data-accent-color="yellow"] .botao-assinar-plano-professor,
+body.modo-escuro.pagina-perfil-publico[data-accent-color="yellow"] .grupo-botoes-amizade-perfil #botaoAdicionarAmizade,
+body.modo-escuro.pagina-perfil-publico[data-accent-color="yellow"] .grupo-botoes-amizade-perfil #botaoConversarPerfil,
+body.modo-escuro.pagina-perfil-publico[data-accent-color="yellow"] .acoes-modal-contratacao-professor button:first-child {
+    background: #FFEA00;
+    color: #5C4500;
+}
+
+body.modo-escuro.pagina-perfil[data-accent-color="yellow"] .configuracoes button:not(.nivel-premium):hover,
+body.modo-escuro.pagina-perfil-publico[data-accent-color="yellow"] .botao-assinar-plano-professor:hover,
+body.modo-escuro.pagina-perfil-publico[data-accent-color="yellow"] .grupo-botoes-amizade-perfil #botaoAdicionarAmizade:hover,
+body.modo-escuro.pagina-perfil-publico[data-accent-color="yellow"] .grupo-botoes-amizade-perfil #botaoConversarPerfil:hover,
+body.modo-escuro.pagina-perfil-publico[data-accent-color="yellow"] .acoes-modal-contratacao-professor button:first-child:hover {
+    background: #FFD600;
+    color: #5C4500;
 }
