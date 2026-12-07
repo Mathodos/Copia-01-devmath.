@@ -8907,6 +8907,18 @@ body.pagina-perfil-publico[data-accent-color="graphite"] {
     --perfil-accent-muted: #e2e8f0;
 }
 
+body.pagina-perfil[data-accent-color="purple"],
+body.pagina-perfil-publico[data-accent-color="purple"] {
+    --perfil-accent-strong: #6d28d9;
+    --perfil-accent: #8b5cf6;
+    --perfil-accent-hover: #7c3aed;
+    --perfil-accent-soft: #f5f0ff;
+    --perfil-accent-border: #d8b4fe;
+    --perfil-surface-dark: #4c1d95;
+    --perfil-surface-deep: #3b0764;
+    --perfil-accent-muted: #ede9fe;
+}
+
 body.pagina-perfil header,
 body.pagina-perfil-publico header {
     background: var(--perfil-accent-strong);
@@ -9157,6 +9169,7 @@ body.pagina-perfil .amostra-cor-tema.verde { background: #00c853; }
 body.pagina-perfil .amostra-cor-tema.amarelo { background: #ffd600; }
 body.pagina-perfil .amostra-cor-tema.laranja { background: #ff6d00; }
 body.pagina-perfil .amostra-cor-tema.grafite { background: #64748b; }
+body.pagina-perfil .amostra-cor-tema.roxo { background: #8b5cf6; }
 
 body.pagina-perfil .mensagem-tema-perfil {
     min-height: 20px;
@@ -9223,6 +9236,11 @@ body.pagina-perfil-publico[data-accent-color="orange"] {
 body.pagina-perfil[data-accent-color="graphite"],
 body.pagina-perfil-publico[data-accent-color="graphite"] {
     --perfil-page-dark: #111827;
+}
+
+body.pagina-perfil[data-accent-color="purple"],
+body.pagina-perfil-publico[data-accent-color="purple"] {
+    --perfil-page-dark: #2e1065;
 }
 body.modo-escuro.pagina-perfil,
 body.modo-escuro.pagina-perfil-publico {
