@@ -8919,6 +8919,30 @@ body.pagina-perfil-publico[data-accent-color="purple"] {
     --perfil-accent-muted: #ede9fe;
 }
 
+body.pagina-perfil[data-accent-color="sky"],
+body.pagina-perfil-publico[data-accent-color="sky"] {
+    --perfil-accent-strong: #0284c7;
+    --perfil-accent: #38bdf8;
+    --perfil-accent-hover: #0369a1;
+    --perfil-accent-soft: #e0f2fe;
+    --perfil-accent-border: #7dd3fc;
+    --perfil-surface-dark: #0c4a6e;
+    --perfil-surface-deep: #082f49;
+    --perfil-accent-muted: #bae6fd;
+}
+
+body.pagina-perfil[data-accent-color="pink"],
+body.pagina-perfil-publico[data-accent-color="pink"] {
+    --perfil-accent-strong: #db2777;
+    --perfil-accent: #f472b6;
+    --perfil-accent-hover: #be185d;
+    --perfil-accent-soft: #fdf2f8;
+    --perfil-accent-border: #f9a8d4;
+    --perfil-surface-dark: #9d174d;
+    --perfil-surface-deep: #831843;
+    --perfil-accent-muted: #fbcfe8;
+}
+
 body.pagina-perfil header,
 body.pagina-perfil-publico header {
     background: var(--perfil-accent-strong);
@@ -9170,6 +9194,8 @@ body.pagina-perfil .amostra-cor-tema.amarelo { background: #ffd600; }
 body.pagina-perfil .amostra-cor-tema.laranja { background: #ff6d00; }
 body.pagina-perfil .amostra-cor-tema.grafite { background: #64748b; }
 body.pagina-perfil .amostra-cor-tema.roxo { background: #8b5cf6; }
+body.pagina-perfil .amostra-cor-tema.azul-celeste { background: #38bdf8; }
+body.pagina-perfil .amostra-cor-tema.rosa { background: #f472b6; }
 
 body.pagina-perfil .mensagem-tema-perfil {
     min-height: 20px;
@@ -9241,6 +9267,16 @@ body.pagina-perfil-publico[data-accent-color="graphite"] {
 body.pagina-perfil[data-accent-color="purple"],
 body.pagina-perfil-publico[data-accent-color="purple"] {
     --perfil-page-dark: #2e1065;
+}
+
+body.pagina-perfil[data-accent-color="sky"],
+body.pagina-perfil-publico[data-accent-color="sky"] {
+    --perfil-page-dark: #082f49;
+}
+
+body.pagina-perfil[data-accent-color="pink"],
+body.pagina-perfil-publico[data-accent-color="pink"] {
+    --perfil-page-dark: #500724;
 }
 body.modo-escuro.pagina-perfil,
 body.modo-escuro.pagina-perfil-publico {
