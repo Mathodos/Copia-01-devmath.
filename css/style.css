@@ -8887,14 +8887,14 @@ body.pagina-perfil-publico[data-accent-color="yellow"] {
 
 body.pagina-perfil[data-accent-color="orange"],
 body.pagina-perfil-publico[data-accent-color="orange"] {
-    --perfil-accent-strong: #f97316;
-    --perfil-accent: #ff8a00;
-    --perfil-accent-hover: #ea580c;
-    --perfil-accent-soft: #fff4e6;
-    --perfil-accent-border: #fdba74;
-    --perfil-surface-dark: #A6531C;
-    --perfil-surface-deep: #914216;
-    --perfil-accent-muted: #fed7aa;
+    --perfil-accent-strong: #F97007;
+    --perfil-accent: #F97007;
+    --perfil-accent-hover: #E65F00;
+    --perfil-accent-soft: #FFF0E3;
+    --perfil-accent-border: #FFB078;
+    --perfil-surface-dark: #C65600;
+    --perfil-surface-deep: #A04010;
+    --perfil-accent-muted: #FFE0C2;
 }
 
 body.pagina-perfil[data-accent-color="graphite"],
@@ -9193,7 +9193,7 @@ body.pagina-perfil .amostra-cor-tema.azul { background: #4169e1; }
 body.pagina-perfil .amostra-cor-tema.vermelho { background: #ff1744; }
 body.pagina-perfil .amostra-cor-tema.verde { background: #00c853; }
 body.pagina-perfil .amostra-cor-tema.amarelo { background: #ffd600; }
-body.pagina-perfil .amostra-cor-tema.laranja { background: #ff8a00; }
+body.pagina-perfil .amostra-cor-tema.laranja { background: #F97007; }
 body.pagina-perfil .amostra-cor-tema.grafite { background: #64748b; }
 body.pagina-perfil .amostra-cor-tema.roxo { background: #8b5cf6; }
 body.pagina-perfil .amostra-cor-tema.azul-celeste { background: #38bdf8; }
