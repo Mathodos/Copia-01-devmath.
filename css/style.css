@@ -8923,14 +8923,14 @@ body.pagina-perfil-publico[data-accent-color="purple"] {
 
 body.pagina-perfil[data-accent-color="sky"],
 body.pagina-perfil-publico[data-accent-color="sky"] {
-    --perfil-accent-strong: #0284c7;
-    --perfil-accent: #38bdf8;
-    --perfil-accent-hover: #0369a1;
-    --perfil-accent-soft: #e0f2fe;
-    --perfil-accent-border: #7dd3fc;
-    --perfil-surface-dark: #1D739B;
-    --perfil-surface-deep: #185F82;
-    --perfil-accent-muted: #bae6fd;
+    --perfil-accent-strong: #0078B8;
+    --perfil-accent: #00A9FE;
+    --perfil-accent-hover: #0088DC;
+    --perfil-accent-soft: #E5F6FF;
+    --perfil-accent-border: #65C9FF;
+    --perfil-surface-dark: #0088DC;
+    --perfil-surface-deep: #006FB5;
+    --perfil-accent-muted: #D6F0FF;
 }
 
 body.pagina-perfil[data-accent-color="pink"],
@@ -10491,3 +10491,23 @@ body.modo-escuro.pagina-perfil-publico[data-accent-color="yellow"] .acoes-modal-
     color: #292524;
 }
 body.pagina-perfil[data-accent-color="yellow"] .cabecalho-recorte-avatar button { color: #292524; }
+
+
+/* Azul celeste: botões principais no tom solicitado. */
+body.pagina-perfil[data-accent-color="sky"] .configuracoes button:not(.nivel-premium),
+body.pagina-perfil[data-accent-color="sky"] header #voltarPagina,
+body.pagina-perfil-publico[data-accent-color="sky"] header #voltarPagina,
+body.pagina-perfil-publico[data-accent-color="sky"] .botao-assinar-plano-professor,
+body.pagina-perfil-publico[data-accent-color="sky"] .grupo-botoes-amizade-perfil button,
+body.pagina-perfil-publico[data-accent-color="sky"] .acoes-modal-contratacao-professor button:first-child {
+    background: #00A9FE;
+}
+body.pagina-perfil[data-accent-color="sky"] .configuracoes button:not(.nivel-premium):hover,
+body.pagina-perfil-publico[data-accent-color="sky"] .botao-assinar-plano-professor:hover,
+body.pagina-perfil-publico[data-accent-color="sky"] .grupo-botoes-amizade-perfil button:hover {
+    background: #0088DC;
+}
+body.pagina-perfil[data-accent-color="sky"] header,
+body.pagina-perfil-publico[data-accent-color="sky"] header {
+    background: #00A9FE;
+}
