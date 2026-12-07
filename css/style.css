@@ -8497,8 +8497,8 @@ body.pagina-perfil-publico .plano-professor-publico-detalhes span {
 }
 
 body.modo-escuro.pagina-perfil-publico .planos-professor-publicos {
-    border-color: #477fe0;
-    background: #1e40af;
+    border-color: var(--perfil-accent);
+    background: var(--perfil-surface-dark);
     color: #fff;
 }
 
@@ -8508,12 +8508,12 @@ body.modo-escuro.pagina-perfil-publico .planos-professor-publicos-cabecalho h2 {
 
 body.modo-escuro.pagina-perfil-publico .planos-professor-publicos-cabecalho p,
 body.modo-escuro.pagina-perfil-publico .estado-planos-professor-publicos {
-    color: #dbeafe;
+    color: var(--perfil-accent-muted);
 }
 
 body.modo-escuro.pagina-perfil-publico .plano-professor-publico {
-    border-color: rgba(255,255,255,.14);
-    background: #12366f;
+    border-color: rgba(255,255,255,.2);
+    background: var(--perfil-surface-deep);
 }
 
 body.modo-escuro.pagina-perfil-publico .plano-professor-publico h3,
@@ -8522,12 +8522,12 @@ body.modo-escuro.pagina-perfil-publico .plano-professor-publico-preco {
 }
 
 body.modo-escuro.pagina-perfil-publico .plano-professor-publico-descricao {
-    color: #dbeafe;
+    color: var(--perfil-accent-muted);
 }
 
 body.modo-escuro.pagina-perfil-publico .plano-professor-publico-detalhes span {
-    background: #244b8a;
-    color: #dbeafe;
+    background: var(--perfil-page-dark);
+    color: var(--perfil-accent-muted);
 }
 
 @media (max-width: 520px) {
@@ -8878,8 +8878,8 @@ body.pagina-perfil-publico[data-accent-color="yellow"] {
     --perfil-accent-hover: #e6c900;
     --perfil-accent-soft: #fffbe5;
     --perfil-accent-border: #ffe66d;
-    --perfil-surface-dark: #967900;
-    --perfil-surface-deep: #806800;
+    --perfil-surface-dark: #8A6500;
+    --perfil-surface-deep: #795900;
     --perfil-accent-muted: #fff2a6;
 }
 
@@ -8890,8 +8890,8 @@ body.pagina-perfil-publico[data-accent-color="orange"] {
     --perfil-accent-hover: #ea580c;
     --perfil-accent-soft: #fff4e6;
     --perfil-accent-border: #fdba74;
-    --perfil-surface-dark: #9a3412;
-    --perfil-surface-deep: #7c2d12;
+    --perfil-surface-dark: #A6531C;
+    --perfil-surface-deep: #914216;
     --perfil-accent-muted: #fed7aa;
 }
 
@@ -8926,8 +8926,8 @@ body.pagina-perfil-publico[data-accent-color="sky"] {
     --perfil-accent-hover: #0369a1;
     --perfil-accent-soft: #e0f2fe;
     --perfil-accent-border: #7dd3fc;
-    --perfil-surface-dark: #0c4a6e;
-    --perfil-surface-deep: #082f49;
+    --perfil-surface-dark: #1D739B;
+    --perfil-surface-deep: #185F82;
     --perfil-accent-muted: #bae6fd;
 }
 
@@ -8938,8 +8938,8 @@ body.pagina-perfil-publico[data-accent-color="pink"] {
     --perfil-accent-hover: #be185d;
     --perfil-accent-soft: #fdf2f8;
     --perfil-accent-border: #f9a8d4;
-    --perfil-surface-dark: #9d174d;
-    --perfil-surface-deep: #831843;
+    --perfil-surface-dark: #A94370;
+    --perfil-surface-deep: #8F3159;
     --perfil-accent-muted: #fbcfe8;
 }
 
@@ -9253,11 +9253,11 @@ body.pagina-perfil-publico[data-accent-color="green"] {
 }
 body.pagina-perfil[data-accent-color="yellow"],
 body.pagina-perfil-publico[data-accent-color="yellow"] {
-    --perfil-page-dark: #514000;
+    --perfil-page-dark: #735A00;
 }
 body.pagina-perfil[data-accent-color="orange"],
 body.pagina-perfil-publico[data-accent-color="orange"] {
-    --perfil-page-dark: #431407;
+    --perfil-page-dark: #854014;
 }
 body.pagina-perfil[data-accent-color="graphite"],
 body.pagina-perfil-publico[data-accent-color="graphite"] {
@@ -9271,12 +9271,12 @@ body.pagina-perfil-publico[data-accent-color="purple"] {
 
 body.pagina-perfil[data-accent-color="sky"],
 body.pagina-perfil-publico[data-accent-color="sky"] {
-    --perfil-page-dark: #082f49;
+    --perfil-page-dark: #17658A;
 }
 
 body.pagina-perfil[data-accent-color="pink"],
 body.pagina-perfil-publico[data-accent-color="pink"] {
-    --perfil-page-dark: #500724;
+    --perfil-page-dark: #96365F;
 }
 body.modo-escuro.pagina-perfil,
 body.modo-escuro.pagina-perfil-publico {
