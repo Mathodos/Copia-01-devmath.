@@ -10518,3 +10518,28 @@ body.pagina-perfil[data-accent-color="sky"] header,
 body.pagina-perfil-publico[data-accent-color="sky"] header {
     background: #00A9FE;
 }
+
+/* Tema amarelo: manter os botões amarelos também no modo claro. */
+body.pagina-perfil:not(.modo-escuro)[data-accent-color="yellow"] .configuracoes button:not(.nivel-premium),
+body.pagina-perfil-publico:not(.modo-escuro)[data-accent-color="yellow"] .botao-assinar-plano-professor,
+body.pagina-perfil-publico:not(.modo-escuro)[data-accent-color="yellow"] .grupo-botoes-amizade-perfil #botaoAdicionarAmizade,
+body.pagina-perfil-publico:not(.modo-escuro)[data-accent-color="yellow"] .grupo-botoes-amizade-perfil #botaoConversarPerfil,
+body.pagina-perfil-publico:not(.modo-escuro)[data-accent-color="yellow"] .acoes-modal-contratacao-professor button:first-child,
+body.pagina-perfil:not(.modo-escuro)[data-accent-color="yellow"] header #voltarPagina,
+body.pagina-perfil-publico:not(.modo-escuro)[data-accent-color="yellow"] header #voltarPagina {
+    background: #FFD600;
+    border-color: #FFCA45;
+    color: #5C3900;
+}
+
+body.pagina-perfil:not(.modo-escuro)[data-accent-color="yellow"] .configuracoes button:not(.nivel-premium):hover,
+body.pagina-perfil-publico:not(.modo-escuro)[data-accent-color="yellow"] .botao-assinar-plano-professor:hover,
+body.pagina-perfil-publico:not(.modo-escuro)[data-accent-color="yellow"] .grupo-botoes-amizade-perfil #botaoAdicionarAmizade:hover,
+body.pagina-perfil-publico:not(.modo-escuro)[data-accent-color="yellow"] .grupo-botoes-amizade-perfil #botaoConversarPerfil:hover,
+body.pagina-perfil-publico:not(.modo-escuro)[data-accent-color="yellow"] .acoes-modal-contratacao-professor button:first-child:hover,
+body.pagina-perfil:not(.modo-escuro)[data-accent-color="yellow"] header #voltarPagina:hover,
+body.pagina-perfil-publico:not(.modo-escuro)[data-accent-color="yellow"] header #voltarPagina:hover {
+    background: #E99A00;
+    border-color: #FFCA45;
+    color: #5C3900;
+}
