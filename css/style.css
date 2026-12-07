@@ -10416,20 +10416,21 @@ body.pagina-perfil[data-accent-color="yellow"] .cabecalho-recorte-avatar button 
     color: #172033;
 }
 body.pagina-perfil .cabecalho-recorte-avatar button:hover {
-    background: var(--/* Identidade visual do tema amarelo: superfícies claras, texto carvão e detalhes amarelo-alaranjados. */
+    background: var(--perfil-accent-hover, #294ec5);
+    border-color: var(--perfil-accent-hover, #294ec5);
+}
+
+/* Identidade visual do tema amarelo: superfícies claras, texto carvão e detalhes amarelo-alaranjados. */
 body.pagina-perfil[data-accent-color="yellow"] header,
 body.pagina-perfil-publico[data-accent-color="yellow"] header {
     background: #FFB000 !important;
     color: #292524;
     border-bottom: 1px solid #F59E0B;
 }
-
 body.pagina-perfil[data-accent-color="yellow"] header a,
 body.pagina-perfil[data-accent-color="yellow"] header button,
 body.pagina-perfil-publico[data-accent-color="yellow"] header a,
-body.pagina-perfil-publico[data-accent-color="yellow"] header button {
-    color: #292524;
-}
+body.pagina-perfil-publico[data-accent-color="yellow"] header button { color: #292524; }
 
 body.modo-escuro.pagina-perfil[data-accent-color="yellow"] .card-perfil,
 body.modo-escuro.pagina-perfil-publico[data-accent-color="yellow"] .card-perfil {
@@ -10438,7 +10439,6 @@ body.modo-escuro.pagina-perfil-publico[data-accent-color="yellow"] .card-perfil 
     border-color: #FFD54F;
     box-shadow: 0 8px 22px rgba(0, 0, 0, .16), 0 0 0 1px rgba(255, 196, 0, .18);
 }
-
 body.modo-escuro.pagina-perfil[data-accent-color="yellow"] .card-perfil h2,
 body.modo-escuro.pagina-perfil[data-accent-color="yellow"] .identidade,
 body.modo-escuro.pagina-perfil[data-accent-color="yellow"] .identidade h3,
@@ -10456,9 +10456,7 @@ body.modo-escuro.pagina-perfil-publico[data-accent-color="yellow"] .identidade p
 body.modo-escuro.pagina-perfil-publico[data-accent-color="yellow"] .username-perfil,
 body.modo-escuro.pagina-perfil-publico[data-accent-color="yellow"] .plano-professor-publico h3,
 body.modo-escuro.pagina-perfil-publico[data-accent-color="yellow"] .plano-professor-publico-preco,
-body.modo-escuro.pagina-perfil-publico[data-accent-color="yellow"] .planos-professor-publicos-cabecalho h2 {
-    color: #292524;
-}
+body.modo-escuro.pagina-perfil-publico[data-accent-color="yellow"] .planos-professor-publicos-cabecalho h2 { color: #292524; }
 
 body.modo-escuro.pagina-perfil[data-accent-color="yellow"] .identidade .selo-dev-nome,
 body.modo-escuro.pagina-perfil-publico[data-accent-color="yellow"] .selo-perfil-publico.selo-dev-nome,
@@ -10466,16 +10464,13 @@ body.modo-escuro.pagina-perfil-publico[data-accent-color="yellow"] .nivel-perfil
     color: #292524 !important;
     text-shadow: none;
 }
-
 body.modo-escuro.pagina-perfil[data-accent-color="yellow"] #nivelResumo,
 body.modo-escuro.pagina-perfil[data-accent-color="yellow"] #proximoNivelPerfil,
 body.modo-escuro.pagina-perfil[data-accent-color="yellow"] #ultimaAtividade,
 body.modo-escuro.pagina-perfil[data-accent-color="yellow"] #questoesRespondidasPerfil,
 body.modo-escuro.pagina-perfil[data-accent-color="yellow"] #evolucaoGeralPerfil,
 body.modo-escuro.pagina-perfil[data-accent-color="yellow"] #xpAcumuladoPerfil,
-body.modo-escuro.pagina-perfil[data-accent-color="yellow"] #seloConta:not(.selo-premium-ativo) {
-    color: #292524 !important;
-}
+body.modo-escuro.pagina-perfil[data-accent-color="yellow"] #seloConta:not(.selo-premium-ativo) { color: #292524 !important; }
 
 body.modo-escuro.pagina-perfil[data-accent-color="yellow"] .configuracoes button:not(.nivel-premium),
 body.modo-escuro.pagina-perfil-publico[data-accent-color="yellow"] .botao-assinar-plano-professor,
@@ -10486,7 +10481,6 @@ body.modo-escuro.pagina-perfil-publico[data-accent-color="yellow"] .acoes-modal-
     border-color: #F59E0B;
     color: #292524;
 }
-
 body.modo-escuro.pagina-perfil[data-accent-color="yellow"] .configuracoes button:not(.nivel-premium):hover,
 body.modo-escuro.pagina-perfil-publico[data-accent-color="yellow"] .botao-assinar-plano-professor:hover,
 body.modo-escuro.pagina-perfil-publico[data-accent-color="yellow"] .grupo-botoes-amizade-perfil #botaoAdicionarAmizade:hover,
@@ -10496,7 +10490,4 @@ body.modo-escuro.pagina-perfil-publico[data-accent-color="yellow"] .acoes-modal-
     border-color: #F59E0B;
     color: #292524;
 }
-
-body.pagina-perfil[data-accent-color="yellow"] .cabecalho-recorte-avatar button {
-    color: #292524;
-}
+body.pagina-perfil[data-accent-color="yellow"] .cabecalho-recorte-avatar button { color: #292524; }
