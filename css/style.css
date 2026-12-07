@@ -8875,7 +8875,7 @@ body.pagina-perfil[data-accent-color="yellow"],
 body.pagina-perfil-publico[data-accent-color="yellow"] {
     /* Amarelo intenso com superfícies vivas e texto escuro de alto contraste. */
     --perfil-accent-strong: #8A4F00;
-    --perfil-accent: #FFB600;
+    --perfil-accent: #FFD600;
     --perfil-accent-hover: #E99A00;
     --perfil-accent-soft: #FFF0C2;
     --perfil-accent-border: #FFCA45;
@@ -9192,7 +9192,7 @@ body.pagina-perfil .amostra-cor-tema {
 body.pagina-perfil .amostra-cor-tema.azul { background: #4169e1; }
 body.pagina-perfil .amostra-cor-tema.vermelho { background: #ff1744; }
 body.pagina-perfil .amostra-cor-tema.verde { background: #00c853; }
-body.pagina-perfil .amostra-cor-tema.amarelo { background: #FFB600; }
+body.pagina-perfil .amostra-cor-tema.amarelo { background: #FFD600; }
 body.pagina-perfil .amostra-cor-tema.laranja { background: #F97007; }
 body.pagina-perfil .amostra-cor-tema.grafite { background: #64748b; }
 body.pagina-perfil .amostra-cor-tema.roxo { background: #8b5cf6; }
@@ -10423,7 +10423,7 @@ body.pagina-perfil .cabecalho-recorte-avatar button:hover {
 /* Identidade visual do tema amarelo: superfícies claras, texto carvão e detalhes amarelo-alaranjados. */
 body.pagina-perfil[data-accent-color="yellow"] header,
 body.pagina-perfil-publico[data-accent-color="yellow"] header {
-    background: #FFB600 !important;
+    background: #FFD600 !important;
     color: #5C3900;
     border-bottom: 1px solid #E99A00;
 }
@@ -10477,7 +10477,7 @@ body.modo-escuro.pagina-perfil-publico[data-accent-color="yellow"] .botao-assina
 body.modo-escuro.pagina-perfil-publico[data-accent-color="yellow"] .grupo-botoes-amizade-perfil #botaoAdicionarAmizade,
 body.modo-escuro.pagina-perfil-publico[data-accent-color="yellow"] .grupo-botoes-amizade-perfil #botaoConversarPerfil,
 body.modo-escuro.pagina-perfil-publico[data-accent-color="yellow"] .acoes-modal-contratacao-professor button:first-child {
-    background: #FFB600;
+    background: #FFD600;
     border-color: #FFCA45;
     color: #5C3900;
 }
